@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1f2d">
+<title>عين مسقط — مدينتك بنظرة</title>
+<meta name="description" content="عين مسقط: مواقيت الصلاة، الطقس، حالة البحر والمد والجزر، الشمس والقمر، أرقام الطوارئ والمستشفيات ومراكز الشرطة والجهات الحكومية في محافظة مسقط.">
+<style>
+@font-face{font-family:T;src:url(tajawal-500.woff) format('woff');font-weight:500}
+@font-face{font-family:T;src:url(tajawal-700.woff) format('woff');font-weight:700}
+:root{--bg:#0d1f2d;--bg2:#12293a;--card:#163246;--line:#24445c;--ink:#f3ecdf;--mut:#a9b8c4;--gold:#e3b04b;--gold2:#f3cf7a;--red:#e0624f;--ok:#5cc28b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 T,-apple-system,"Geeza Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0b1a27 0%,#173a52 55%,#c98b4b 100%);padding:calc(env(safe-area-inset-top) + 18px) 0 0}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .eye{width:44px;height:44px;border-radius:14px;background:var(--gold);display:grid;place-items:center}
+.brand h1{margin:0;font-size:26px;line-height:1.1}
+.brand small{display:block;color:var(--gold2);font-size:13px;font-weight:500}
+.clock{text-align:left;font-weight:700;font-size:22px;direction:ltr}
+.clock small{display:block;font-size:12px;color:var(--mut);font-weight:500;direction:rtl;text-align:left}
+.sky{display:block;width:100%;height:auto;margin-top:6px}
+</style>
+<header class="hero">
+  <div class="wrap top">
+    <div class="brand">
+      <div class="eye" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d1f2d" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.2" fill="#0d1f2d"/></svg></div>
+      <div><h1>عين مسقط</h1><small>مدينتك بنظرة</small></div>
+    </div>
+    <div class="clock"><span id="clk">--:--</span><small id="dt"></small></div>
+  </div>
+  <svg class="sky" viewBox="0 0 760 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="600" cy="70" r="26" fill="#f3cf7a" opacity=".9"/>
+    <path d="M0 120 L70 70 L120 100 L190 45 L250 95 L320 60 L380 105 L450 55 L520 100 L590 65 L660 105 L760 75 V170 H0Z" fill="#2a3f4f" opacity=".85"/>
+    <path d="M0 135 L90 100 L160 125 L240 90 L330 128 L420 98 L510 130 L620 100 L760 125 V170 H0Z" fill="#1d3142"/>
+    <g fill="#0f2231">
+      <rect x="80" y="118" width="70" height="30"/><rect x="92" y="104" width="14" height="14"/><rect x="124" y="104" width="14" height="14"/>
+      <rect x="300" y="78" width="9" height="70"/><circle cx="304.5" cy="76" r="7"/><rect x="290" y="120" width="60" height="28"/>
+      <path d="M330 120 a20 20 0 0 1 40 0z"/>
+      <rect x="470" y="112" width="110" height="36"/><rect x="490" y="98" width="18" height="14"/><rect x="545" y="98" width="18" height="14"/>
+      <rect x="640" y="122" width="60" height="26"/>
+    </g>
+    <rect y="146" width="760" height="24" fill="#0d1f2d"/>
+    <path d="M0 150 Q40 146 80 150 T160 150 T240 150 T320 150 T400 150 T480 150 T560 150 T640 150 T720 150 T800 150" stroke="#e3b04b" stroke-opacity=".35" fill="none"/>
+  </svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:rgba(13,31,45,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips,.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:760px;margin:0 auto}
+.chips::-webkit-scrollbar,.nav::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-weight:700;font-size:15px;min-height:40px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#0d1f2d}
+.nav{padding-top:0}
+.nav a{flex:none;text-decoration:none;font-size:14px;color:var(--mut);padding:6px 10px;border-radius:10px;font-weight:700}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--card)}
+</style>
+<div class="bar">
+  <div class="chips" id="chips" role="tablist" aria-label="اختر الولاية"></div>
+  <nav class="nav" aria-label="الأقسام">
+    <a href="#today">☀️ اليوم</a><a href="#prayer">🕌 الصلاة</a><a href="#sea">🌊 البحر</a><a href="#sky">🌙 الشمس والقمر</a><a href="#sos">🚨 الطوارئ</a><a href="#hosp">🏥 المستشفيات</a><a href="#police">👮 الشرطة</a><a href="#gov">🏛️ الجهات الحكومية</a>
+  </nav>
+</div>
+
+<style>
+main{padding:14px 0 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
+.card h2{margin:0 0 2px;font-size:22px}
+.card .sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+.now{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:center}
+.temp{font-size:72px;font-weight:700;line-height:1}
+.cond{font-size:18px;font-weight:700}
+.next{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.next b{display:block;font-size:26px;color:var(--gold2)}
+.next small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kv{background:var(--bg2);border-radius:14px;padding:10px 12px}
+.kv span{display:block;color:var(--mut);font-size:13px}
+.kv b{font-size:18px}
+.tmr{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--mut)}
+.load{color:var(--mut);font-size:14px}
+.err{color:var(--gold2);font-size:14px}
+</style>
+<main class="wrap">
+<section class="card" id="today" aria-live="polite">
+  <h2 id="wName">مطرح</h2>
+  <p class="sub">الطقس الحين</p>
+  <div class="now">
+    <div><div class="temp" id="tNow">--°</div><div class="cond" id="cNow"><span class="load">جاري التحميل…</span></div><div class="sub" id="mm"></div></div>
+    <div class="next"><small>الصلاة القادمة</small><b id="nxN">—</b><div id="nxT" style="font-weight:700;font-size:20px">--:--</div><small id="nxIn"></small></div>
+  </div>
+  <div class="grid">
+    <div class="kv"><span>الرياح</span><b id="wind">—</b></div>
+    <div class="kv"><span>الرطوبة</span><b id="hum">—</b></div>
+    <div class="kv"><span>فرصة المطر</span><b id="rain">—</b></div>
+    <div class="kv"><span>الإحساس الحراري</span><b id="feel">—</b></div>
+  </div>
+  <p class="tmr" id="tmr"></p>
+</section>
+
+<style>
+.pt{list-style:none;margin:0;padding:0}
+.pt li{display:flex;justify-content:space-between;align-items:center;padding:13px 6px;border-bottom:1px solid var(--line);font-size:18px}
+.pt li:last-child{border:0}
+.pt li b{font-size:22px;direction:ltr}
+.pt li.past{color:var(--mut)}
+.pt li.past b{font-weight:500}
+.pt li.nx{background:rgba(227,176,75,.16);border-radius:14px;border-color:transparent}
+.pt .tag{background:var(--gold);color:#0d1f2d;border-radius:999px;font-size:12px;font-weight:700;padding:3px 10px;margin-inline-start:8px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+</style>
+<section class="card" id="prayer">
+  <h2>🕌 مواقيت الصلاة اليوم</h2>
+  <p class="sub" id="ptSub"></p>
+  <ul class="pt" id="ptList"></ul>
+  <p class="note">محسوبة فلكيًا لموقع الولاية (الفجر والعشاء 18°، العصر شافعي). قد تختلف دقائق قليلة عن تقويم وزارة الأوقاف والشؤون الدينية، وللمواقيت الرسمية راجع تطبيق «تقويم عُمان».</p>
+</section>
+
+<style>
+.wave{font-size:56px;font-weight:700;line-height:1}
+.wave small{font-size:22px}
+.tides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.td{background:var(--bg2);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.td b{direction:ltr}
+.td.hi span::before{content:"⬆️ "}.td.lo span::before{content:"⬇️ "}
+</style>
+<section class="card" id="sea">
+  <h2>🌊 حالة البحر</h2>
+  <p class="sub" id="seaSub">بحر عُمان</p>
+  <div class="wave" id="wv">— <small>متر</small></div>
+  <div class="sub" id="wvTxt">ارتفاع الموج</div>
+  <div class="grid">
+    <div class="kv"><span>أقصى موج اليوم</span><b id="wvMax">—</b></div>
+    <div class="kv"><span>حرارة ماء البحر</span><b id="sst">—</b></div>
+    <div class="kv"><span>اتجاه الموج</span><b id="wvDir">—</b></div>
+    <div class="kv"><span>فترة الموج</span><b id="wvPer">—</b></div>
+  </div>
+  <h3 style="margin:16px 0 4px;font-size:18px">المد والجزر اليوم</h3>
+  <div class="tides" id="tides"><span class="load">جاري التحميل…</span></div>
+  <p class="note">بيانات تقديرية من نماذج الطقس البحري (Open-Meteo). للتنبيهات الرسمية تابع <a href="https://met.gov.om" target="_blank" rel="noopener">الأرصاد العُمانية</a>.</p>
+</section>
+
+<style>
+.sm{display:flex;gap:16px;align-items:center}
+.moon{width:92px;height:92px;flex:none}
+</style>
+<section class="card" id="sky">
+  <h2>🌙 الشمس والقمر</h2>
+  <p class="sub" id="skSub"></p>
+  <div class="sm"><svg class="moon" id="moon" viewBox="0 0 100 100"></svg><div><div style="font-size:20px;font-weight:700" id="mPh">—</div><div class="sub" id="mIl"></div></div></div>
+  <div class="grid">
+    <div class="kv"><span>الشروق</span><b id="sr">—</b></div>
+    <div class="kv"><span>الغروب</span><b id="ss">—</b></div>
+    <div class="kv"><span>طول النهار</span><b id="dl">—</b></div>
+    <div class="kv"><span>عمر القمر</span><b id="mAge">—</b></div>
+  </div>
+</section>
+
+<style>
+.list{display:flex;flex-direction:column;gap:10px}
+.it{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.it .ic{font-size:26px;flex:none;width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.it .tx{flex:1}
+.it .tx b{display:block;font-size:17px}
+.it .tx span{color:var(--mut);font-size:14px}
+.call{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--ok);color:#06210f;font-weight:700;border-radius:14px;padding:10px 14px;text-decoration:none;min-height:44px;direction:ltr}
+.call.red{background:var(--red);color:#fff}
+.call.gh{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-end}
+.it:has(.acts){flex-wrap:wrap}
+.it:has(.acts) .tx{flex:1 1 calc(100% - 60px)}
+.it:has(.acts) .acts{flex:1 1 100%;justify-content:flex-start;padding-inline-start:56px}
+.big{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#7a1f1a,#c2412f);border-radius:20px;padding:18px;text-decoration:none}
+.big b{font-size:44px;direction:ltr;line-height:1}
+.big span{font-size:15px}
+</style>
+<section class="card" id="sos">
+  <h2>🚨 أرقام الطوارئ</h2>
+  <p class="sub">اضغط على الرقم للاتصال مباشرة</p>
+  <a class="big" href="tel:9999"><span>الطوارئ<br><small>شرطة · إسعاف · إطفاء</small></span><b>9999</b></a>
+  <div class="list" style="margin-top:10px" id="sosList"></div>
+</section>
+
+<section class="card" id="hosp">
+  <h2>🏥 المستشفيات الحكومية في مسقط</h2>
+  <p class="sub">في الحالات الطارئة اتصل 9999 أولًا</p>
+  <div class="list" id="hospList"></div>
+</section>
+
+<section class="card" id="police">
+  <h2>👮 مراكز الشرطة في محافظة مسقط</h2>
+  <p class="sub">للبلاغات الطارئة اتصل 9999 · اضغط «الموقع» عشان تشوف أقرب مركز على الخريطة</p>
+  <div class="list" id="polList"></div>
+</section>
+
+<style>
+.gov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gv{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;display:flex;gap:10px;align-items:center;min-height:64px}
+.gv:hover,.gv:focus-visible{border-color:var(--gold)}
+.gv i{font-style:normal;font-size:22px}
+.gv b{display:block;font-size:15px;line-height:1.3}
+.gv small{color:var(--mut);font-size:12px;direction:ltr;display:block;text-align:right}
+@media(max-width:420px){.gov{grid-template-columns:minmax(0,1fr)}.temp{font-size:60px}}
+</style>
+<section class="card" id="gov">
+  <h2>🏛️ الجهات الحكومية</h2>
+  <p class="sub">روابط المواقع الرسمية</p>
+  <div class="gov" id="govList"></div>
+</section>
+
+<style>
+footer{color:var(--mut);font-size:13px;text-align:center;padding:10px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:760px;margin:0 auto}
+footer b{color:var(--gold2)}
+</style>
+</main>
+<footer>
+  <p><b>عين مسقط</b> منصة مستقلة، وغير تابعة لأي جهة حكومية. الأرقام مأخوذة من مواقع وزارة الصحة وبوابة الحكومة الرسمية وأدلة عامة، تحقق منها قبل الاعتماد عليها.</p>
+  <p>من <a href="https://techlights.app/">أضواء التقنية</a> · تطبيقات عُمانية</p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = { get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+const W = [
+  { k:'muscat', n:'مسقط', lat:23.6143, lng:58.5925, sea:[23.65,58.62] },
+  { k:'muttrah', n:'مطرح', lat:23.6155, lng:58.5640, sea:[23.65,58.58] },
+  { k:'bawshar', n:'بوشر', lat:23.5800, lng:58.4000, sea:[23.64,58.46] },
+  { k:'seeb', n:'السيب', lat:23.6703, lng:58.1890, sea:[23.71,58.19] },
+  { k:'amerat', n:'العامرات', lat:23.5230, lng:58.4950, sea:[23.65,58.62] },
+  { k:'quriyat', n:'قريات', lat:23.2640, lng:58.9170, sea:[23.30,58.96] }
+];
+
+const SOS = [
+  { i:'💧', n:'بلاغات المياه', d:'انقطاع أو تسرب المياه', t:'1442' },
+  { i:'⚡', n:'بلاغات الكهرباء', d:'انقطاع أو أعطال الكهرباء', t:'80070008' },
+  { i:'🩺', n:'مركز اتصال وزارة الصحة', d:'استفسارات ومواعيد · 7:30 ص – 9:30 م', t:'1212' },
+  { i:'☎️', n:'خدمة عملاء وزارة الصحة', d:'رقم الخدمة العام', t:'24441999' }
+];
+
+const HOSP = [
+  { n:'المستشفى السلطاني', a:'بوشر · مقابل مجمع السلطان قابوس الرياضي', nums:[['المقسم','24599000']], m:'المستشفى السلطاني مسقط' },
+  { n:'مستشفى خولة', a:'مسقط · الوطية', nums:[['المقسم','22501000'],['الطوارئ','22503625']], m:'مستشفى خولة مسقط' },
+  { n:'مستشفى النهضة', a:'مطرح · روي، مقابل حلة السعد', nums:[['المقسم','22503333']], m:'مستشفى النهضة روي' },
+  { n:'مستشفى جامعة السلطان قابوس', a:'السيب · الخوض', nums:[['المقسم','24147777']], m:'مستشفى جامعة السلطان قابوس' },
+  { n:'مستشفى المسرة', a:'الطب النفسي وعلاج الإدمان', nums:[['المقسم','24873000'],['طوارئ نفسية','24873268']], m:'مستشفى المسرة مسقط' },
+  { n:'مستشفى قريات', a:'قريات', nums:[['خدمة عملاء الصحة','24441999']], m:'مستشفى قريات' }
+];
+
+const POL = [
+  { n:'قيادة شرطة محافظة مسقط', a:'القرم · المقر العام لشرطة عُمان السلطانية', m:'قيادة شرطة محافظة مسقط القرم' },
+  { n:'مراكز الشرطة في ولاية مسقط', a:'مسقط القديمة وما حولها', m:'مركز شرطة مسقط' },
+  { n:'مراكز الشرطة في ولاية مطرح', a:'مطرح · روي · الوادي الكبير', m:'مركز شرطة مطرح' },
+  { n:'مراكز الشرطة في ولاية بوشر', a:'القرم · الخوير · الغبرة · العذيبة', m:'مركز شرطة بوشر' },
+  { n:'مراكز الشرطة في ولاية السيب', a:'السيب · المعبيلة · الخوض · الموالح', m:'مركز شرطة السيب' },
+  { n:'مراكز الشرطة في ولاية العامرات', a:'العامرات', m:'مركز شرطة العامرات' },
+  { n:'مراكز الشرطة في ولاية قريات', a:'قريات', m:'مركز شرطة قريات' }
+];
+
+const GOV = [
+  { i:'🇴', n:'البوابة الموحدة للخدمات الحكومية', u:'https://gov.om' },
+  { i:'🏙️', n:'محافظة مسقط', u:'https://gov.om/muscat-governorate' },
+  { i:'👮', n:'شرطة عُمان السلطانية', u:'https://www.rop.gov.om' },
+  { i:'🏥', n:'وزارة الصحة', u:'https://www.moh.gov.om' },
+  { i:'🏗️', n:'بلدية مسقط', u:'https://www.mm.gov.om' },
+  { i:'⛅', n:'الأرصاد العُمانية', u:'https://met.gov.om' },
+  { i:'🎓', n:'وزارة التربية والتعليم', u:'https://home.moe.gov.om' },
+  { i:'🕌', n:'وزارة الأوقاف والشؤون الدينية', u:'https://www.mara.gov.om' },
+  { i:'💼', n:'وزارة التجارة والصناعة وترويج الاستثمار', u:'https://www.business.gov.om' },
+  { i:'🏠', n:'وزارة الإسكان والتخطيط العمراني', u:'https://eservices.housing.gov.om' },
+  { i:'⚖️', n:'وزارة العدل والشؤون القانونية', u:'https://www.mjla.gov.om' },
+  { i:'🤝', n:'وزارة التنمية الاجتماعية', u:'https://www.mosd.gov.om' }
+];
+GOV[0].i = '🌐';
+
+/* ---------- static lists ---------- */
+const callBtn = (t, label, cls='') => `<a class="call ${cls}" href="tel:${esc(t)}" aria-label="اتصال ${esc(label)} ${esc(t)}">📞 ${esc(t)}</a>`;
+$('sosList').innerHTML = SOS.map(s => `<div class="it"><div class="ic">${s.i}</div><div class="tx"><b>${esc(s.n)}</b><span>${esc(s.d)}</span></div>${callBtn(s.t, s.n)}</div>`).join('');
+$('hospList').innerHTML = HOSP.map(h => `<div class="it"><div class="ic">🏥</div><div class="tx"><b>${esc(h.n)}</b><span>${esc(h.a)}</span></div><div class="acts">${h.nums.map(([l, t]) => `<span style="display:flex;flex-direction:column;align-items:center;gap:2px"><small style="color:var(--mut);font-size:11px">${esc(l)}</small>${callBtn(t, h.n + ' ' + l, l.includes('طوارئ') ? 'red' : '')}</span>`).join('')}<a class="call gh" href="${maps(h.m)}" target="_blank" rel="noopener">📍 الموقع</a></div></div>`).join('');
+$('polList').innerHTML = POL.map(p => `<div class="it"><div class="ic">👮</div><div class="tx"><b>${esc(p.n)}</b><span>${esc(p.a)}</span></div><div class="acts"><a class="call gh" href="${maps(p.m)}" target="_blank" rel="noopener">📍 الموقع</a>${callBtn('9999', 'الطوارئ', 'red')}</div></div>`).join('');
+$('govList').innerHTML = GOV.map(g => `<a class="gv" href="${esc(g.u)}" target="_blank" rel="noopener"><i>${g.i}</i><span><b>${esc(g.n)}</b><small>${esc(g.u.replace(/^https?:\/\//, ''))}</small></span></a>`).join('');
+
+/* ---------- time helpers (Muscat time) ---------- */
+const TZ = 4;
+const muscatNow = () => { const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + TZ * 60) * 60000); };
+const hm = h => { let t = Math.round(h * 60); t = ((t % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const AR_DAY = new Intl.DateTimeFormat('ar-OM-u-nu-latn', { weekday:'long', day:'numeric', month:'long' });
+const AR_FULL = new Intl.DateTimeFormat('ar-OM-u-nu-latn', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+const dur = mins => { mins = Math.max(0, Math.round(mins)); const h = Math.floor(mins / 60), m = mins % 60; return (h ? (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h + ' ساعات') + (m ? ' و' : '') : '') + (m ? m + ' دقيقة' : (h ? '' : 'أقل من دقيقة')); };
+
+/* ---------- prayer times ---------- */
+function times(date, lat, lng){
+  const d2r = Math.PI / 180, r2d = 180 / Math.PI;
+  let Y = date.getFullYear(), M = date.getMonth() + 1; const D0 = date.getDate();
+  if(M <= 2){ Y--; M += 12; }
+  const A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
+  const JD = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + D0 + B - 1524.5;
+  const D = JD - 2451545.0;
+  const g = (357.529 + 0.98560028 * D) % 360, q = (280.459 + 0.98564736 * D) % 360;
+  const L = (q + 1.915 * Math.sin(g * d2r) + 0.020 * Math.sin(2 * g * d2r)) % 360;
+  const e = 23.439 - 0.00000036 * D;
+  const RA = Math.atan2(Math.cos(e * d2r) * Math.sin(L * d2r), Math.cos(L * d2r)) * r2d / 15;
+  const decl = Math.asin(Math.sin(e * d2r) * Math.sin(L * d2r)) * r2d;
+  let EqT = q / 15 - (((RA % 24) + 24) % 24); EqT = (((EqT + 12) % 24) + 24) % 24 - 12;
+  const noon = 12 + TZ - lng / 15 - EqT;
+  const T = a => Math.acos((-Math.sin(a * d2r) - Math.sin(lat * d2r) * Math.sin(decl * d2r)) / (Math.cos(lat * d2r) * Math.cos(decl * d2r))) * r2d / 15;
+  const asrA = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
+  return { fajr:noon - T(18), sunrise:noon - T(0.833), dhuhr:noon + 1 / 60, asr:noon + T(asrA), maghrib:noon + T(0.833) + 1 / 60, isha:noon + T(18) };
+}
+const PN = [['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+
+/* ---------- moon ---------- */
+function moonInfo(date){
+  const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+  const age = (((date.getTime() / 86400000 - ref) % syn) + syn) % syn;
+  const illum = (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
+  const names = ['محاق','هلال متزايد','تربيع أول','أحدب متزايد','بدر','أحدب متناقص','تربيع أخير','هلال متناقص'];
+  const idx = Math.floor(((age / syn) * 8) + 0.5) % 8;
+  return { age, illum, name:names[idx], waxing: age < syn / 2 };
+}
+function drawMoon(m){
+  const r = 44, k = Math.cos(2 * Math.PI * m.age / 29.530588853); // 1 new → -1 full
+  const lit = '#f3cf7a', dark = '#24445c';
+  const sweep = m.waxing ? 1 : 0, rx = Math.abs(k) * r;
+  const term = `A${rx} ${r} 0 0 ${k > 0 ? (m.waxing ? 0 : 1) : (m.waxing ? 1 : 0)} 50 6`;
+  $('moon').innerHTML = `<circle cx="50" cy="50" r="${r}" fill="${dark}"/><path d="M50 6 A${r} ${r} 0 0 ${sweep} 50 94 ${term}Z" fill="${lit}"/>`;
+}
+
+/* ---------- weather codes ---------- */
+const WC = c => c === 0 ? 'صافٍ' : c <= 2 ? 'غائم جزئيًا' : c === 3 ? 'غائم' : c <= 48 ? 'ضباب' : c <= 57 ? 'رذاذ' : c <= 67 ? 'أمطار' : c <= 77 ? 'ثلوج' : c <= 82 ? 'زخات مطر' : c <= 99 ? 'عواصف رعدية' : '—';
+const DIR = d => ['شمالية','شمالية شرقية','شرقية','جنوبية شرقية','جنوبية','جنوبية غربية','غربية','شمالية غربية'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
+const SEA = h => h < 0.5 ? 'هادئ' : h < 1.25 ? 'خفيف إلى متوسط الموج' : h < 2.5 ? 'متوسط إلى مضطرب' : h < 4 ? 'مضطرب' : 'هائج';
+
+/* ---------- state ---------- */
+let cur = W.find(w => w.k === LS.get('am-w', 'muttrah')) || W[1];
+function chips(){
+  $('chips').innerHTML = W.map(w => `<button class="chip ${w.k === cur.k ? 'on' : ''}" role="tab" aria-selected="${w.k === cur.k}" data-k="${w.k}">${w.n}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b => b.onclick = () => { cur = W.find(w => w.k === b.dataset.k); LS.set('am-w', cur.k); chips(); render(); load(); });
+}
+
+function render(){
+  const now = muscatNow(), h = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+  $('clk').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  $('dt').textContent = AR_DAY.format(now);
+  $('wName').textContent = cur.n;
+  $('ptSub').textContent = 'بتوقيت ' + cur.n + ' · ' + AR_FULL.format(now);
+  const t = times(now, cur.lat, cur.lng);
+  let nx = PN.find(([k]) => k !== 'sunrise' && t[k] > h), tomorrow = false;
+  if(!nx){ nx = PN[0]; tomorrow = true; }
+  $('ptList').innerHTML = PN.map(([k, n]) => {
+    const past = !tomorrow && t[k] <= h, isNx = k === nx[0] && !tomorrow;
+    return `<li class="${past ? 'past' : ''} ${isNx ? 'nx' : ''}"><span>${n}${isNx ? '<span class="tag">القادمة</span>' : ''}</span><b>${hm(t[k])}</b></li>`;
+  }).join('');
+  const tt = tomorrow ? times(new Date(now.getTime() + 864e5), cur.lat, cur.lng)[nx[0]] + 24 : t[nx[0]];
+  $('nxN').textContent = nx[1]; $('nxT').textContent = hm(tt); $('nxIn').textContent = 'بعد ' + dur((tt - h) * 60);
+  $('sr').textContent = hm(t.sunrise); $('ss').textContent = hm(t.maghrib - 1 / 60);
+  const dlm = Math.round((t.maghrib - 1 / 60 - t.sunrise) * 60); $('dl').textContent = Math.floor(dlm / 60) + ' س ' + (dlm % 60) + ' د';
+  $('skSub').textContent = 'في ' + cur.n + ' · ' + AR_DAY.format(now);
+  const m = moonInfo(new Date()); drawMoon(m);
+  $('mPh').textContent = 'القمر الليلة ' + m.name; $('mIl').textContent = 'الإضاءة ' + Math.round(m.illum * 100) + '٪';
+  $('mAge').textContent = Math.floor(m.age) + ' يوم';
+}
+
+/* ---------- live data (Open-Meteo, no key) ---------- */
+let reqId = 0;
+async function load(){
+  const id = ++reqId, w = cur;
+  $('seaSub').textContent = 'بحر عُمان عند ' + w.n;
+  try{
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FMuscat&forecast_days=2`;
+    const r = await (await fetch(u)).json(); if(id !== reqId) return;
+    const c = r.current, d = r.daily;
+    $('tNow').textContent = Math.round(c.temperature_2m) + '°';
+    $('cNow').textContent = WC(c.weather_code) + ' في ' + w.n + ' الحين';
+    $('mm').textContent = 'العظمى ' + Math.round(d.temperature_2m_max[0]) + '° · الصغرى ' + Math.round(d.temperature_2m_min[0]) + '°';
+    $('wind').textContent = DIR(c.wind_direction_10m) + ' ' + Math.round(c.wind_speed_10m) + ' كم/س';
+    $('hum').textContent = Math.round(c.relative_humidity_2m) + '٪';
+    $('rain').textContent = (d.precipitation_probability_max[0] ?? 0) + '٪';
+    $('feel').textContent = Math.round(c.apparent_temperature) + '°';
+    $('tmr').textContent = 'بكرة: ' + WC(d.weather_code[1]) + '، العظمى ' + Math.round(d.temperature_2m_max[1]) + '° والصغرى ' + Math.round(d.temperature_2m_min[1]) + '°، وفرصة المطر ' + (d.precipitation_probability_max[1] ?? 0) + '٪.';
+  }catch(e){ if(id === reqId) $('cNow').innerHTML = '<span class="err">تعذّر تحميل الطقس، جرّب لاحقًا</span>'; }
+  try{
+    const [la, lo] = w.sea;
+    const u = `https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&current=wave_height,wave_direction,wave_period,sea_surface_temperature&daily=wave_height_max&hourly=sea_level_height_msl&timezone=Asia%2FMuscat&forecast_days=1`;
+    const r = await (await fetch(u)).json(); if(id !== reqId) return;
+    const c = r.current;
+    $('wv').innerHTML = (c.wave_height ?? 0).toFixed(1) + ' <small>متر</small>';
+    $('wvTxt').textContent = 'البحر الحين ' + SEA(c.wave_height ?? 0);
+    $('wvMax').textContent = (r.daily.wave_height_max[0] ?? 0).toFixed(1) + ' م';
+    $('sst').textContent = c.sea_surface_temperature != null ? Math.round(c.sea_surface_temperature) + '°' : '—';
+    $('wvDir').textContent = c.wave_direction != null ? 'من ' + DIR(c.wave_direction) : '—';
+    $('wvPer').textContent = c.wave_period != null ? c.wave_period.toFixed(1) + ' ثانية' : '—';
+    const tm = r.hourly.time, sl = r.hourly.sea_level_height_msl, ev = [];
+    for(let i = 1; i < sl.length - 1; i++){
+      if(sl[i] == null) continue;
+      if(sl[i] > sl[i - 1] && sl[i] >= sl[i + 1]) ev.push({ hi:true, t:tm[i].slice(11, 16), v:sl[i] });
+      if(sl[i] < sl[i - 1] && sl[i] <= sl[i + 1]) ev.push({ hi:false, t:tm[i].slice(11, 16), v:sl[i] });
+    }
+    $('tides').innerHTML = ev.length ? ev.map(e => `<div class="td ${e.hi ? 'hi' : 'lo'}"><span>${e.hi ? 'مد' : 'جزر'}</span><b>${e.t} · ${e.v.toFixed(2)} م</b></div>`).join('') : '<span class="load">ما فيه بيانات مد وجزر لهالموقع الحين</span>';
+  }catch(e){ if(id === reqId) $('tides').innerHTML = '<span class="err">تعذّر تحميل بيانات البحر، جرّب لاحقًا</span>'; }
+}
+
+chips(); render(); load();
+setInterval(render, 30000);
+setInterval(load, 20 * 60000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden){ render(); load(); } });
+}
+</script>
+</body>
+</html>
