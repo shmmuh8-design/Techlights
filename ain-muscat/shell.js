@@ -7,7 +7,7 @@ var AMUI = (function(){
   function t(ar, en){ return lang === 'en' ? en : ar; }
   var PAGES = [
     { k:'today', href:'./', ar:'☀️ اليوم', en:'☀️ Today' },
-    { k:'heritage', href:'heritage.html', ar:'🏰 القلاع والمعالم', en:'🏰 Landmarks' },
+    { k:'heritage', href:'heritage.html', ar:'🏰 المعالم', en:'🏰 Landmarks' },
     { k:'markets', href:'markets.html', ar:'🛍️ الأسواق', en:'🛍️ Souqs' }
   ];
   function header(){
