@@ -1,7 +1,7 @@
 {
  "site": "عين مسقط — مدينتك بنظرة",
  "url": "https://techlights.app/ain-muscat/",
- "updated": "2026-12-25 19:00 (توقيت مسقط)",
+ "updated": "2026-12-25 20:29 (توقيت مسقط)",
  "date": "الجمعة، 25 ديسمبر 2026",
  "note": "منصة مستقلة غير تابعة لأي جهة حكومية. مواقيت الصلاة محسوبة فلكيًا (الفجر والعشاء 18°، العصر شافعي) وقد تختلف دقائق عن تقويم وزارة الأوقاف. الطقس والبحر من Open-Meteo.",
  "moon": {
@@ -51,8 +51,47 @@
    },
    "sunrise": "06:45",
    "sunset": "17:26",
-   "weather": null,
-   "sea": null
+   "weather": {
+    "now": 20,
+    "feels": 18,
+    "condition": "صافٍ",
+    "humidity": 39,
+    "wind": "شمالية 7 كم/س",
+    "max": 23,
+    "min": 16,
+    "rain": 0,
+    "tomorrow": {
+     "condition": "صافٍ",
+     "max": 22,
+     "min": 16,
+     "rain": 0
+    }
+   },
+   "sea": {
+    "wave": 1,
+    "state": "خفيف إلى متوسط الموج",
+    "waveMax": 1.2,
+    "direction": "من شمالية شرقية",
+    "period": 5.25,
+    "waterTemp": 25,
+    "tides": [
+     {
+      "type": "جزر",
+      "time": "04:00",
+      "level": -0.02
+     },
+     {
+      "type": "مد",
+      "time": "09:00",
+      "level": 1.03
+     },
+     {
+      "type": "جزر",
+      "time": "16:00",
+      "level": -1.71
+     }
+    ]
+   }
   },
   {
    "key": "muttrah",
@@ -95,8 +134,47 @@
    },
    "sunrise": "06:45",
    "sunset": "17:26",
-   "weather": null,
-   "sea": null
+   "weather": {
+    "now": 20,
+    "feels": 18,
+    "condition": "صافٍ",
+    "humidity": 39,
+    "wind": "شمالية 7 كم/س",
+    "max": 23,
+    "min": 16,
+    "rain": 0,
+    "tomorrow": {
+     "condition": "صافٍ",
+     "max": 22,
+     "min": 16,
+     "rain": 0
+    }
+   },
+   "sea": {
+    "wave": 0.9,
+    "state": "خفيف إلى متوسط الموج",
+    "waveMax": 1.1,
+    "direction": "من شمالية شرقية",
+    "period": 5.15,
+    "waterTemp": 25,
+    "tides": [
+     {
+      "type": "جزر",
+      "time": "04:00",
+      "level": -0.03
+     },
+     {
+      "type": "مد",
+      "time": "09:00",
+      "level": 1.04
+     },
+     {
+      "type": "جزر",
+      "time": "16:00",
+      "level": -1.71
+     }
+    ]
+   }
   },
   {
    "key": "bawshar",
@@ -139,8 +217,47 @@
    },
    "sunrise": "06:46",
    "sunset": "17:27",
-   "weather": null,
-   "sea": null
+   "weather": {
+    "now": 19,
+    "feels": 17,
+    "condition": "صافٍ",
+    "humidity": 43,
+    "wind": "شمالية 5 كم/س",
+    "max": 23,
+    "min": 17,
+    "rain": 0,
+    "tomorrow": {
+     "condition": "صافٍ",
+     "max": 22,
+     "min": 16,
+     "rain": 0
+    }
+   },
+   "sea": {
+    "wave": 0.8,
+    "state": "خفيف إلى متوسط الموج",
+    "waveMax": 1.1,
+    "direction": "من شمالية شرقية",
+    "period": 5,
+    "waterTemp": 25,
+    "tides": [
+     {
+      "type": "جزر",
+      "time": "04:00",
+      "level": -0.04
+     },
+     {
+      "type": "مد",
+      "time": "09:00",
+      "level": 1.05
+     },
+     {
+      "type": "جزر",
+      "time": "16:00",
+      "level": -1.72
+     }
+    ]
+   }
   },
   {
    "key": "seeb",
@@ -183,8 +300,47 @@
    },
    "sunrise": "06:47",
    "sunset": "17:27",
-   "weather": null,
-   "sea": null
+   "weather": {
+    "now": 19,
+    "feels": 17,
+    "condition": "صافٍ",
+    "humidity": 40,
+    "wind": "شمالية 5 كم/س",
+    "max": 23,
+    "min": 16,
+    "rain": 0,
+    "tomorrow": {
+     "condition": "صافٍ",
+     "max": 22,
+     "min": 14,
+     "rain": 0
+    }
+   },
+   "sea": {
+    "wave": 0.6,
+    "state": "خفيف إلى متوسط الموج",
+    "waveMax": 0.9,
+    "direction": "من شمالية شرقية",
+    "period": 4.75,
+    "waterTemp": 24,
+    "tides": [
+     {
+      "type": "جزر",
+      "time": "04:00",
+      "level": -0.05
+     },
+     {
+      "type": "مد",
+      "time": "09:00",
+      "level": 1.07
+     },
+     {
+      "type": "جزر",
+      "time": "16:00",
+      "level": -1.74
+     }
+    ]
+   }
   },
   {
    "key": "amerat",
@@ -227,8 +383,47 @@
    },
    "sunrise": "06:45",
    "sunset": "17:26",
-   "weather": null,
-   "sea": null
+   "weather": {
+    "now": 19,
+    "feels": 17,
+    "condition": "صافٍ",
+    "humidity": 41,
+    "wind": "شمالية 6 كم/س",
+    "max": 23,
+    "min": 15,
+    "rain": 0,
+    "tomorrow": {
+     "condition": "صافٍ",
+     "max": 21,
+     "min": 16,
+     "rain": 0
+    }
+   },
+   "sea": {
+    "wave": 1,
+    "state": "خفيف إلى متوسط الموج",
+    "waveMax": 1.2,
+    "direction": "من شمالية شرقية",
+    "period": 5.25,
+    "waterTemp": 25,
+    "tides": [
+     {
+      "type": "جزر",
+      "time": "04:00",
+      "level": -0.02
+     },
+     {
+      "type": "مد",
+      "time": "09:00",
+      "level": 1.03
+     },
+     {
+      "type": "جزر",
+      "time": "16:00",
+      "level": -1.71
+     }
+    ]
+   }
   },
   {
    "key": "quriyat",
@@ -271,8 +466,47 @@
    },
    "sunrise": "06:43",
    "sunset": "17:25",
-   "weather": null,
-   "sea": null
+   "weather": {
+    "now": 20,
+    "feels": 18,
+    "condition": "صافٍ",
+    "humidity": 39,
+    "wind": "شمالية غربية 12 كم/س",
+    "max": 25,
+    "min": 17,
+    "rain": 0,
+    "tomorrow": {
+     "condition": "صافٍ",
+     "max": 23,
+     "min": 16,
+     "rain": 0
+    }
+   },
+   "sea": {
+    "wave": 0.9,
+    "state": "خفيف إلى متوسط الموج",
+    "waveMax": 0.9,
+    "direction": "من شمالية شرقية",
+    "period": 5.15,
+    "waterTemp": 25,
+    "tides": [
+     {
+      "type": "جزر",
+      "time": "04:00",
+      "level": -0.01
+     },
+     {
+      "type": "مد",
+      "time": "09:00",
+      "level": 1.02
+     },
+     {
+      "type": "جزر",
+      "time": "16:00",
+      "level": -1.68
+     }
+    ]
+   }
   }
  ],
  "emergency": [
