@@ -226,9 +226,11 @@ footer b{color:var(--gold2)}
 </main>
 <footer>
   <p><b>عين مسقط</b> منصة مستقلة، وغير تابعة لأي جهة حكومية. الأرقام مأخوذة من مواقع وزارة الصحة وبوابة الحكومة الرسمية وأدلة عامة، تحقق منها قبل الاعتماد عليها.</p>
+  <p>نسخة نصية للمساعدات الذكية: <a href="today.txt">today.txt</a> · <a href="today.json">today.json</a></p>
   <p>من <a href="https://techlights.app/">أضواء التقنية</a> · تطبيقات عُمانية</p>
 </footer>
 
+<script src="core.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -236,56 +238,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const LS = { get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
-const W = [
-  { k:'muscat', n:'مسقط', lat:23.6143, lng:58.5925, sea:[23.65,58.62] },
-  { k:'muttrah', n:'مطرح', lat:23.6155, lng:58.5640, sea:[23.65,58.58] },
-  { k:'bawshar', n:'بوشر', lat:23.5800, lng:58.4000, sea:[23.64,58.46] },
-  { k:'seeb', n:'السيب', lat:23.6703, lng:58.1890, sea:[23.71,58.19] },
-  { k:'amerat', n:'العامرات', lat:23.5230, lng:58.4950, sea:[23.65,58.62] },
-  { k:'quriyat', n:'قريات', lat:23.2640, lng:58.9170, sea:[23.30,58.96] }
-];
-
-const SOS = [
-  { i:'💧', n:'بلاغات المياه', d:'انقطاع أو تسرب المياه', t:'1442' },
-  { i:'⚡', n:'بلاغات الكهرباء', d:'انقطاع أو أعطال الكهرباء', t:'80070008' },
-  { i:'🩺', n:'مركز اتصال وزارة الصحة', d:'استفسارات ومواعيد · 7:30 ص – 9:30 م', t:'1212' },
-  { i:'☎️', n:'خدمة عملاء وزارة الصحة', d:'رقم الخدمة العام', t:'24441999' }
-];
-
-const HOSP = [
-  { n:'المستشفى السلطاني', a:'بوشر · مقابل مجمع السلطان قابوس الرياضي', nums:[['المقسم','24599000']], m:'المستشفى السلطاني مسقط' },
-  { n:'مستشفى خولة', a:'مسقط · الوطية', nums:[['المقسم','22501000'],['الطوارئ','22503625']], m:'مستشفى خولة مسقط' },
-  { n:'مستشفى النهضة', a:'مطرح · روي، مقابل حلة السعد', nums:[['المقسم','22503333']], m:'مستشفى النهضة روي' },
-  { n:'مستشفى جامعة السلطان قابوس', a:'السيب · الخوض', nums:[['المقسم','24147777']], m:'مستشفى جامعة السلطان قابوس' },
-  { n:'مستشفى المسرة', a:'الطب النفسي وعلاج الإدمان', nums:[['المقسم','24873000'],['طوارئ نفسية','24873268']], m:'مستشفى المسرة مسقط' },
-  { n:'مستشفى قريات', a:'قريات', nums:[['خدمة عملاء الصحة','24441999']], m:'مستشفى قريات' }
-];
-
-const POL = [
-  { n:'قيادة شرطة محافظة مسقط', a:'القرم · المقر العام لشرطة عُمان السلطانية', m:'قيادة شرطة محافظة مسقط القرم' },
-  { n:'مراكز الشرطة في ولاية مسقط', a:'مسقط القديمة وما حولها', m:'مركز شرطة مسقط' },
-  { n:'مراكز الشرطة في ولاية مطرح', a:'مطرح · روي · الوادي الكبير', m:'مركز شرطة مطرح' },
-  { n:'مراكز الشرطة في ولاية بوشر', a:'القرم · الخوير · الغبرة · العذيبة', m:'مركز شرطة بوشر' },
-  { n:'مراكز الشرطة في ولاية السيب', a:'السيب · المعبيلة · الخوض · الموالح', m:'مركز شرطة السيب' },
-  { n:'مراكز الشرطة في ولاية العامرات', a:'العامرات', m:'مركز شرطة العامرات' },
-  { n:'مراكز الشرطة في ولاية قريات', a:'قريات', m:'مركز شرطة قريات' }
-];
-
-const GOV = [
-  { i:'🇴', n:'البوابة الموحدة للخدمات الحكومية', u:'https://gov.om' },
-  { i:'🏙️', n:'محافظة مسقط', u:'https://gov.om/muscat-governorate' },
-  { i:'👮', n:'شرطة عُمان السلطانية', u:'https://www.rop.gov.om' },
-  { i:'🏥', n:'وزارة الصحة', u:'https://www.moh.gov.om' },
-  { i:'🏗️', n:'بلدية مسقط', u:'https://www.mm.gov.om' },
-  { i:'⛅', n:'الأرصاد العُمانية', u:'https://met.gov.om' },
-  { i:'🎓', n:'وزارة التربية والتعليم', u:'https://home.moe.gov.om' },
-  { i:'🕌', n:'وزارة الأوقاف والشؤون الدينية', u:'https://www.mara.gov.om' },
-  { i:'💼', n:'وزارة التجارة والصناعة وترويج الاستثمار', u:'https://www.business.gov.om' },
-  { i:'🏠', n:'وزارة الإسكان والتخطيط العمراني', u:'https://eservices.housing.gov.om' },
-  { i:'⚖️', n:'وزارة العدل والشؤون القانونية', u:'https://www.mjla.gov.om' },
-  { i:'🤝', n:'وزارة التنمية الاجتماعية', u:'https://www.mosd.gov.om' }
-];
-GOV[0].i = '🌐';
+const { W, SOS, HOSP, POL, GOV, TZ, times, PN, moonInfo, WC, DIR, SEA } = AM;
 
 /* ---------- static lists ---------- */
 const callBtn = (t, label, cls='') => `<a class="call ${cls}" href="tel:${esc(t)}" aria-label="اتصال ${esc(label)} ${esc(t)}">📞 ${esc(t)}</a>`;
@@ -295,43 +248,12 @@ $('polList').innerHTML = POL.map(p => `<div class="it"><div class="ic">👮</div
 $('govList').innerHTML = GOV.map(g => `<a class="gv" href="${esc(g.u)}" target="_blank" rel="noopener"><i>${g.i}</i><span><b>${esc(g.n)}</b><small>${esc(g.u.replace(/^https?:\/\//, ''))}</small></span></a>`).join('');
 
 /* ---------- time helpers (Muscat time) ---------- */
-const TZ = 4;
 const muscatNow = () => { const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + TZ * 60) * 60000); };
 const hm = h => { let t = Math.round(h * 60); t = ((t % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
 const AR_DAY = new Intl.DateTimeFormat('ar-OM-u-nu-latn', { weekday:'long', day:'numeric', month:'long' });
 const AR_FULL = new Intl.DateTimeFormat('ar-OM-u-nu-latn', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
 const dur = mins => { mins = Math.max(0, Math.round(mins)); const h = Math.floor(mins / 60), m = mins % 60; return (h ? (h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h + ' ساعات') + (m ? ' و' : '') : '') + (m ? m + ' دقيقة' : (h ? '' : 'أقل من دقيقة')); };
 
-/* ---------- prayer times ---------- */
-function times(date, lat, lng){
-  const d2r = Math.PI / 180, r2d = 180 / Math.PI;
-  let Y = date.getFullYear(), M = date.getMonth() + 1; const D0 = date.getDate();
-  if(M <= 2){ Y--; M += 12; }
-  const A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
-  const JD = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + D0 + B - 1524.5;
-  const D = JD - 2451545.0;
-  const g = (357.529 + 0.98560028 * D) % 360, q = (280.459 + 0.98564736 * D) % 360;
-  const L = (q + 1.915 * Math.sin(g * d2r) + 0.020 * Math.sin(2 * g * d2r)) % 360;
-  const e = 23.439 - 0.00000036 * D;
-  const RA = Math.atan2(Math.cos(e * d2r) * Math.sin(L * d2r), Math.cos(L * d2r)) * r2d / 15;
-  const decl = Math.asin(Math.sin(e * d2r) * Math.sin(L * d2r)) * r2d;
-  let EqT = q / 15 - (((RA % 24) + 24) % 24); EqT = (((EqT + 12) % 24) + 24) % 24 - 12;
-  const noon = 12 + TZ - lng / 15 - EqT;
-  const T = a => Math.acos((-Math.sin(a * d2r) - Math.sin(lat * d2r) * Math.sin(decl * d2r)) / (Math.cos(lat * d2r) * Math.cos(decl * d2r))) * r2d / 15;
-  const asrA = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
-  return { fajr:noon - T(18), sunrise:noon - T(0.833), dhuhr:noon + 1 / 60, asr:noon + T(asrA), maghrib:noon + T(0.833) + 1 / 60, isha:noon + T(18) };
-}
-const PN = [['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-
-/* ---------- moon ---------- */
-function moonInfo(date){
-  const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
-  const age = (((date.getTime() / 86400000 - ref) % syn) + syn) % syn;
-  const illum = (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
-  const names = ['محاق','هلال متزايد','تربيع أول','أحدب متزايد','بدر','أحدب متناقص','تربيع أخير','هلال متناقص'];
-  const idx = Math.floor(((age / syn) * 8) + 0.5) % 8;
-  return { age, illum, name:names[idx], waxing: age < syn / 2 };
-}
 function drawMoon(m){
   const r = 44, k = Math.cos(2 * Math.PI * m.age / 29.530588853); // 1 new → -1 full
   const lit = '#f3cf7a', dark = '#24445c';
@@ -339,11 +261,6 @@ function drawMoon(m){
   const term = `A${rx} ${r} 0 0 ${k > 0 ? (m.waxing ? 0 : 1) : (m.waxing ? 1 : 0)} 50 6`;
   $('moon').innerHTML = `<circle cx="50" cy="50" r="${r}" fill="${dark}"/><path d="M50 6 A${r} ${r} 0 0 ${sweep} 50 94 ${term}Z" fill="${lit}"/>`;
 }
-
-/* ---------- weather codes ---------- */
-const WC = c => c === 0 ? 'صافٍ' : c <= 2 ? 'غائم جزئيًا' : c === 3 ? 'غائم' : c <= 48 ? 'ضباب' : c <= 57 ? 'رذاذ' : c <= 67 ? 'أمطار' : c <= 77 ? 'ثلوج' : c <= 82 ? 'زخات مطر' : c <= 99 ? 'عواصف رعدية' : '—';
-const DIR = d => ['شمالية','شمالية شرقية','شرقية','جنوبية شرقية','جنوبية','جنوبية غربية','غربية','شمالية غربية'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
-const SEA = h => h < 0.5 ? 'هادئ' : h < 1.25 ? 'خفيف إلى متوسط الموج' : h < 2.5 ? 'متوسط إلى مضطرب' : h < 4 ? 'مضطرب' : 'هائج';
 
 /* ---------- state ---------- */
 let cur = W.find(w => w.k === LS.get('am-w', 'muttrah')) || W[1];

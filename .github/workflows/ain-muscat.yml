@@ -1,0 +1,24 @@
+# عين مسقط — تحديث النسخة النصية (today.txt / today.json) كل 3 ساعات
+name: ain-muscat-today
+on:
+  schedule:
+    - cron: '7 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node ain-muscat/build-today.cjs
+      - name: حفظ التحديث
+        run: |
+          git config user.name "ain-muscat-bot"
+          git config user.email "hello@techlights.app"
+          git add ain-muscat/today.txt ain-muscat/today.json
+          git diff --cached --quiet || git commit -m "عين مسقط: تحديث $(TZ=Asia/Muscat date '+%Y-%m-%d %H:%M')"
+          git push

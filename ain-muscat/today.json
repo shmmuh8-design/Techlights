@@ -1,0 +1,461 @@
+{
+ "site": "عين مسقط — مدينتك بنظرة",
+ "url": "https://techlights.app/ain-muscat/",
+ "updated": "2026-12-25 11:15 (توقيت مسقط)",
+ "date": "الجمعة، 25 ديسمبر 2026",
+ "note": "منصة مستقلة غير تابعة لأي جهة حكومية. مواقيت الصلاة محسوبة فلكيًا (الفجر والعشاء 18°، العصر شافعي) وقد تختلف دقائق عن تقويم وزارة الأوقاف. الطقس والبحر من Open-Meteo.",
+ "moon": {
+  "phase": "بدر",
+  "illumination": 99,
+  "ageDays": 15
+ },
+ "wilayat": [
+  {
+   "key": "muscat",
+   "name": "مسقط",
+   "prayers": [
+    {
+     "key": "fajr",
+     "name": "الفجر",
+     "time": "05:24"
+    },
+    {
+     "key": "sunrise",
+     "name": "الشروق",
+     "time": "06:45"
+    },
+    {
+     "key": "dhuhr",
+     "name": "الظهر",
+     "time": "12:06"
+    },
+    {
+     "key": "asr",
+     "name": "العصر",
+     "time": "15:06"
+    },
+    {
+     "key": "maghrib",
+     "name": "المغرب",
+     "time": "17:27"
+    },
+    {
+     "key": "isha",
+     "name": "العشاء",
+     "time": "18:47"
+    }
+   ],
+   "nextPrayer": {
+    "name": "الظهر",
+    "time": "12:06"
+   },
+   "sunrise": "06:45",
+   "sunset": "17:26",
+   "weather": null,
+   "sea": null
+  },
+  {
+   "key": "muttrah",
+   "name": "مطرح",
+   "prayers": [
+    {
+     "key": "fajr",
+     "name": "الفجر",
+     "time": "05:24"
+    },
+    {
+     "key": "sunrise",
+     "name": "الشروق",
+     "time": "06:45"
+    },
+    {
+     "key": "dhuhr",
+     "name": "الظهر",
+     "time": "12:07"
+    },
+    {
+     "key": "asr",
+     "name": "العصر",
+     "time": "15:06"
+    },
+    {
+     "key": "maghrib",
+     "name": "المغرب",
+     "time": "17:27"
+    },
+    {
+     "key": "isha",
+     "name": "العشاء",
+     "time": "18:47"
+    }
+   ],
+   "nextPrayer": {
+    "name": "الظهر",
+    "time": "12:07"
+   },
+   "sunrise": "06:45",
+   "sunset": "17:26",
+   "weather": null,
+   "sea": null
+  },
+  {
+   "key": "bawshar",
+   "name": "بوشر",
+   "prayers": [
+    {
+     "key": "fajr",
+     "name": "الفجر",
+     "time": "05:25"
+    },
+    {
+     "key": "sunrise",
+     "name": "الشروق",
+     "time": "06:46"
+    },
+    {
+     "key": "dhuhr",
+     "name": "الظهر",
+     "time": "12:07"
+    },
+    {
+     "key": "asr",
+     "name": "العصر",
+     "time": "15:07"
+    },
+    {
+     "key": "maghrib",
+     "name": "المغرب",
+     "time": "17:28"
+    },
+    {
+     "key": "isha",
+     "name": "العشاء",
+     "time": "18:47"
+    }
+   ],
+   "nextPrayer": {
+    "name": "الظهر",
+    "time": "12:07"
+   },
+   "sunrise": "06:46",
+   "sunset": "17:27",
+   "weather": null,
+   "sea": null
+  },
+  {
+   "key": "seeb",
+   "name": "السيب",
+   "prayers": [
+    {
+     "key": "fajr",
+     "name": "الفجر",
+     "time": "05:26"
+    },
+    {
+     "key": "sunrise",
+     "name": "الشروق",
+     "time": "06:47"
+    },
+    {
+     "key": "dhuhr",
+     "name": "الظهر",
+     "time": "12:08"
+    },
+    {
+     "key": "asr",
+     "name": "العصر",
+     "time": "15:07"
+    },
+    {
+     "key": "maghrib",
+     "name": "المغرب",
+     "time": "17:28"
+    },
+    {
+     "key": "isha",
+     "name": "العشاء",
+     "time": "18:48"
+    }
+   ],
+   "nextPrayer": {
+    "name": "الظهر",
+    "time": "12:08"
+   },
+   "sunrise": "06:47",
+   "sunset": "17:27",
+   "weather": null,
+   "sea": null
+  },
+  {
+   "key": "amerat",
+   "name": "العامرات",
+   "prayers": [
+    {
+     "key": "fajr",
+     "name": "الفجر",
+     "time": "05:25"
+    },
+    {
+     "key": "sunrise",
+     "name": "الشروق",
+     "time": "06:45"
+    },
+    {
+     "key": "dhuhr",
+     "name": "الظهر",
+     "time": "12:07"
+    },
+    {
+     "key": "asr",
+     "name": "العصر",
+     "time": "15:06"
+    },
+    {
+     "key": "maghrib",
+     "name": "المغرب",
+     "time": "17:27"
+    },
+    {
+     "key": "isha",
+     "name": "العشاء",
+     "time": "18:47"
+    }
+   ],
+   "nextPrayer": {
+    "name": "الظهر",
+    "time": "12:07"
+   },
+   "sunrise": "06:45",
+   "sunset": "17:26",
+   "weather": null,
+   "sea": null
+  },
+  {
+   "key": "quriyat",
+   "name": "قريات",
+   "prayers": [
+    {
+     "key": "fajr",
+     "name": "الفجر",
+     "time": "05:23"
+    },
+    {
+     "key": "sunrise",
+     "name": "الشروق",
+     "time": "06:43"
+    },
+    {
+     "key": "dhuhr",
+     "name": "الظهر",
+     "time": "12:05"
+    },
+    {
+     "key": "asr",
+     "name": "العصر",
+     "time": "15:05"
+    },
+    {
+     "key": "maghrib",
+     "name": "المغرب",
+     "time": "17:26"
+    },
+    {
+     "key": "isha",
+     "name": "العشاء",
+     "time": "18:46"
+    }
+   ],
+   "nextPrayer": {
+    "name": "الظهر",
+    "time": "12:05"
+   },
+   "sunrise": "06:43",
+   "sunset": "17:25",
+   "weather": null,
+   "sea": null
+  }
+ ],
+ "emergency": [
+  {
+   "name": "الطوارئ (شرطة، إسعاف، إطفاء)",
+   "phone": "9999"
+  },
+  {
+   "name": "بلاغات المياه",
+   "phone": "1442",
+   "details": "انقطاع أو تسرب المياه"
+  },
+  {
+   "name": "بلاغات الكهرباء",
+   "phone": "80070008",
+   "details": "انقطاع أو أعطال الكهرباء"
+  },
+  {
+   "name": "مركز اتصال وزارة الصحة",
+   "phone": "1212",
+   "details": "استفسارات ومواعيد · 7:30 ص – 9:30 م"
+  },
+  {
+   "name": "خدمة عملاء وزارة الصحة",
+   "phone": "24441999",
+   "details": "رقم الخدمة العام"
+  }
+ ],
+ "hospitals": [
+  {
+   "name": "المستشفى السلطاني",
+   "area": "بوشر · مقابل مجمع السلطان قابوس الرياضي",
+   "phones": [
+    {
+     "label": "المقسم",
+     "phone": "24599000"
+    }
+   ]
+  },
+  {
+   "name": "مستشفى خولة",
+   "area": "مسقط · الوطية",
+   "phones": [
+    {
+     "label": "المقسم",
+     "phone": "22501000"
+    },
+    {
+     "label": "الطوارئ",
+     "phone": "22503625"
+    }
+   ]
+  },
+  {
+   "name": "مستشفى النهضة",
+   "area": "مطرح · روي، مقابل حلة السعد",
+   "phones": [
+    {
+     "label": "المقسم",
+     "phone": "22503333"
+    }
+   ]
+  },
+  {
+   "name": "مستشفى جامعة السلطان قابوس",
+   "area": "السيب · الخوض",
+   "phones": [
+    {
+     "label": "المقسم",
+     "phone": "24147777"
+    }
+   ]
+  },
+  {
+   "name": "مستشفى المسرة",
+   "area": "الطب النفسي وعلاج الإدمان",
+   "phones": [
+    {
+     "label": "المقسم",
+     "phone": "24873000"
+    },
+    {
+     "label": "طوارئ نفسية",
+     "phone": "24873268"
+    }
+   ]
+  },
+  {
+   "name": "مستشفى قريات",
+   "area": "قريات",
+   "phones": [
+    {
+     "label": "خدمة عملاء الصحة",
+     "phone": "24441999"
+    }
+   ]
+  }
+ ],
+ "police": [
+  {
+   "name": "قيادة شرطة محافظة مسقط",
+   "area": "القرم · المقر العام لشرطة عُمان السلطانية",
+   "emergency": "9999"
+  },
+  {
+   "name": "مراكز الشرطة في ولاية مسقط",
+   "area": "مسقط القديمة وما حولها",
+   "emergency": "9999"
+  },
+  {
+   "name": "مراكز الشرطة في ولاية مطرح",
+   "area": "مطرح · روي · الوادي الكبير",
+   "emergency": "9999"
+  },
+  {
+   "name": "مراكز الشرطة في ولاية بوشر",
+   "area": "القرم · الخوير · الغبرة · العذيبة",
+   "emergency": "9999"
+  },
+  {
+   "name": "مراكز الشرطة في ولاية السيب",
+   "area": "السيب · المعبيلة · الخوض · الموالح",
+   "emergency": "9999"
+  },
+  {
+   "name": "مراكز الشرطة في ولاية العامرات",
+   "area": "العامرات",
+   "emergency": "9999"
+  },
+  {
+   "name": "مراكز الشرطة في ولاية قريات",
+   "area": "قريات",
+   "emergency": "9999"
+  }
+ ],
+ "government": [
+  {
+   "name": "البوابة الموحدة للخدمات الحكومية",
+   "url": "https://gov.om"
+  },
+  {
+   "name": "محافظة مسقط",
+   "url": "https://gov.om/muscat-governorate"
+  },
+  {
+   "name": "شرطة عُمان السلطانية",
+   "url": "https://www.rop.gov.om"
+  },
+  {
+   "name": "وزارة الصحة",
+   "url": "https://www.moh.gov.om"
+  },
+  {
+   "name": "بلدية مسقط",
+   "url": "https://www.mm.gov.om"
+  },
+  {
+   "name": "الأرصاد العُمانية",
+   "url": "https://met.gov.om"
+  },
+  {
+   "name": "وزارة التربية والتعليم",
+   "url": "https://home.moe.gov.om"
+  },
+  {
+   "name": "وزارة الأوقاف والشؤون الدينية",
+   "url": "https://www.mara.gov.om"
+  },
+  {
+   "name": "وزارة التجارة والصناعة وترويج الاستثمار",
+   "url": "https://www.business.gov.om"
+  },
+  {
+   "name": "وزارة الإسكان والتخطيط العمراني",
+   "url": "https://eservices.housing.gov.om"
+  },
+  {
+   "name": "وزارة العدل والشؤون القانونية",
+   "url": "https://www.mjla.gov.om"
+  },
+  {
+   "name": "وزارة التنمية الاجتماعية",
+   "url": "https://www.mosd.gov.om"
+  }
+ ]
+}
