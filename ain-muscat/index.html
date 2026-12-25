@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d1f2d">
+<meta name="theme-color" content="#3b0d18">
 <title data-en="Ain Muscat — your city at a glance">عين مسقط — مدينتك بنظرة</title>
 <meta name="description" content="عين مسقط: مواقيت الصلاة، الطقس، حالة البحر والمد والجزر، الشمس والقمر، أرقام الطوارئ والمستشفيات ومراكز الشرطة والجهات الحكومية، والقلاع والمعالم في محافظة مسقط. Ain Muscat: prayer times, weather, sea, emergency numbers, forts and landmarks in Muscat.">
 <link rel="stylesheet" href="am.css">
@@ -142,7 +142,7 @@ function drawMoon(m){
   const r = 44, k = Math.cos(2 * Math.PI * m.age / 29.530588853);
   const sweep = m.waxing ? 1 : 0, rx = Math.abs(k) * r;
   const term = `A${rx} ${r} 0 0 ${k > 0 ? (m.waxing ? 0 : 1) : (m.waxing ? 1 : 0)} 50 6`;
-  $('moon').innerHTML = `<circle cx="50" cy="50" r="${r}" fill="#24445c"/><path d="M50 6 A${r} ${r} 0 0 ${sweep} 50 94 ${term}Z" fill="#f3cf7a"/>`;
+  $('moon').innerHTML = `<circle cx="50" cy="50" r="${r}" fill="#7a2c3e"/><path d="M50 6 A${r} ${r} 0 0 ${sweep} 50 94 ${term}Z" fill="#f3cf7a"/>`;
 }
 
 /* ---------- state ---------- */

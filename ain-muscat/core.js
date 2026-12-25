@@ -134,8 +134,30 @@ const SITES = [
     d:'برج مراقبة قديم فوق صخرة على البحر عند قريات، ومن أجمل مواقع التصوير وقت الغروب والمد.',
     den:'An old watchtower on a rock by the sea in Quriyat — a favourite photo spot at sunset and high tide.' }
 ];
-const STYPE = { fort:['قلاع وحصون','Forts & castles'], palace:['قصر','Palace'], museum:['متحف','Museum'], landmark:['معلم','Landmark'] };
 
-return { W, SOS, HOSP, POL, GOV, SITES, STYPE, TZ, times, PN, moonInfo, WC, DIR, SEA };
+/* ---------- الأسواق ---------- */
+const SOUQS = [
+  { k:'muttrahsouq', w:'muttrah', type:'souq', n:'سوق مطرح', en:'Muttrah Souq', m:'Muttrah Souq',
+    d:'أقدم أسواق عُمان وأشهرها، عمره أكثر من قرنين، على كورنيش مطرح. أزقة ضيقة ومحلات للذهب والفضة والملابس التقليدية والعطور واللبان والتحف والحِرف. وجنبه سوق العطارين للبان والعطور والأعشاب.',
+    den:'Oman’s oldest and best-known souq, more than two centuries old, on the Muttrah Corniche. Narrow lanes of gold, silver, traditional clothing, perfume, frankincense, antiques and crafts — with the Attarin souq next door for frankincense, perfumes and herbs.' },
+  { k:'muttrahfish', w:'muttrah', type:'fish', n:'سوق السمك في مطرح', en:'Muttrah Fish Market', m:'Muttrah Fish Market',
+    d:'مبنى حديث على الكورنيش افتُتح في أغسطس 2017 بجانب سوق السمك القديم (1960م)، سقفه المظلل مستوحى من الخط العربي، وفيه سوق للخضار والفواكه. أحسن وقت له الصبح بدري.',
+    den:'A modern building on the corniche, opened in August 2017 beside the original 1960 fish market. Its shading canopy is inspired by Arabic calligraphy, and it also houses a fruit and vegetable market. Best early in the morning.' },
+  { k:'friday', w:'muttrah', type:'weekly', n:'سوق الجمعة (الوادي الكبير)', en:'Friday Market (Wadi Al Kabir)', m:'Friday Market Wadi Al Kabir Muscat',
+    d:'سوق شعبي أسبوعي يوم الجمعة في الوادي الكبير، معروف بتنوعه: نباتات وحيوانات أليفة وحِرف وسجاد وتحف ومستعمل، والمساومة فيه جزء من التجربة. أعلنت بلدية مسقط عن مشروع لتطويره.',
+    den:'A weekly Friday flea market in Wadi Al Kabir, known for its mix of plants, pets, crafts, carpets, antiques and second-hand goods — bargaining is part of the fun. Muscat Municipality has announced a redevelopment project for it.' },
+  { k:'ruwi', w:'muttrah', type:'souq', n:'سوق روي', en:'Ruwi Souq', m:'Ruwi Souq Street',
+    d:'من الأسواق التجارية المعروفة في محافظة مسقط، فيه محلات متنوعة للخدمات والبضائع بأسعار مناسبة.',
+    den:'One of Muscat Governorate’s well-known commercial souqs, with a wide range of shops for goods and services at good prices.' },
+  { k:'seebsouq', w:'seeb', type:'souq', n:'سوق السيب', en:'Seeb Souq', m:'Seeb Souq',
+    d:'أخو سوق مطرح، وأكثر أسواق محافظة مسقط تنوعًا: حوالي 5,200 م² و125 محلًا. ملابس تقليدية وخياطين وذهب وعطور ولبان وبهارات وحلوى عُمانية وقهوة وتمور، وأقسام للخضار والفواكه واللحم والسمك. تجدد حديثًا وزحمته بعد العصر وفي رمضان بعد الفطور.',
+    den:'“Muttrah’s sister” and the most diverse souq in Muscat Governorate: about 5,200 m² and 125 shops. Traditional clothing and tailors, gold, perfume, frankincense, spices, Omani halwa, coffee and dates, plus fruit, vegetable, meat and fish sections. Recently renovated; busiest in the evenings and after iftar in Ramadan.' },
+  { k:'seebfish', w:'seeb', type:'fish', n:'سوق السمك في السيب', en:'Seeb Fish Market', m:'Seeb Fish Market',
+    d:'على الساحل قرب سوق السيب. روح الصبح بدري وتلقى السمك طالع للتو من قوارب الصيادين.',
+    den:'On the coast by Seeb Souq. Go early in the morning for fish straight off the fishermen’s boats.' }
+];
+const STYPE = { fort:['قلاع وحصون','Forts & castles'], palace:['قصر','Palace'], museum:['متحف','Museum'], landmark:['معلم','Landmark'], souq:['سوق تقليدي','Traditional souq'], fish:['سوق السمك','Fish market'], weekly:['سوق أسبوعي','Weekly market'] };
+
+return { W, SOS, HOSP, POL, GOV, SITES, SOUQS, STYPE, TZ, times, PN, moonInfo, WC, DIR, SEA };
 })();
 if (typeof module !== 'undefined') module.exports = AM;

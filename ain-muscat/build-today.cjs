@@ -76,7 +76,8 @@ async function wilayat(w) {
     hospitals: AM.HOSP.map(h => ({ name: h.n, area: h.a, phones: h.nums.map(([l, t]) => ({ label: l, phone: t })) })),
     police: AM.POL.map(p => ({ name: p.n, area: p.a, emergency: '9999' })),
     government: AM.GOV.map(g => ({ name: g.n, url: g.u })),
-    heritage: AM.SITES.map(x => ({ name: x.n, nameEn: x.en, wilayat: (AM.W.find(w => w.k === x.w) || {}).n, type: AM.STYPE[x.type][0], about: x.d }))
+    heritage: AM.SITES.map(x => ({ name: x.n, nameEn: x.en, wilayat: (AM.W.find(w => w.k === x.w) || {}).n, type: AM.STYPE[x.type][0], about: x.d })),
+    markets: AM.SOUQS.map(x => ({ name: x.n, nameEn: x.en, wilayat: (AM.W.find(w => w.k === x.w) || {}).n, type: AM.STYPE[x.type][0], about: x.d }))
   };
 
   /* النسخة النصية */
@@ -117,6 +118,10 @@ async function wilayat(w) {
   L.push('==== القلاع والحصون والمعالم التاريخية ====');
   data.heritage.forEach(x => L.push(`${x.name} (${x.nameEn}) — ولاية ${x.wilayat} · ${x.type}: ${x.about}`));
   L.push('صفحة المعالم: https://techlights.app/ain-muscat/heritage.html');
+  L.push('');
+  L.push('==== الأسواق الشعبية ====');
+  data.markets.forEach(x => L.push(`${x.name} (${x.nameEn}) — ولاية ${x.wilayat} · ${x.type}: ${x.about}`));
+  L.push('صفحة الأسواق: https://techlights.app/ain-muscat/markets.html');
   L.push('');
   L.push('==== الجهات الحكومية (المواقع الرسمية) ====');
   data.government.forEach(g => L.push(`${g.name}: ${g.url}`));
