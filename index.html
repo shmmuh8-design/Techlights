@@ -96,6 +96,8 @@ h1 b{background:linear-gradient(90deg,#c9b8ff,var(--p2),var(--pink));-webkit-bac
 .app .acts a{flex:1;text-align:center;border-radius:12px;padding:10px;font-weight:800;font-size:.9rem;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .app .acts a.store{background:#fff;color:#0b0a16;border:0}
 .app .acts a.store.off{background:rgba(255,255,255,.08);color:var(--muted);pointer-events:none}
+.app .acts a.store.play{background:#34a853;color:#fff}
+.app .acts{flex-wrap:wrap}
 /* features */
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:80px 0}
 @media (max-width:820px){.feat{grid-template-columns:1fr}}
@@ -168,31 +170,52 @@ footer a{color:#d6ccff}
 <footer>© 2026 <span data-ar="أضواء التقنية · مسقط، سلطنة عُمان" data-en="TechLights · Muscat, Oman">أضواء التقنية · مسقط، سلطنة عُمان</span></footer>
 
 <script>
+const GP = 'https://play.google.com/store/apps/details?id=';
 const APPS = [
-  { id:'fatoorti', live:true, store:'https://apps.apple.com/app/id6834834851', web:'https://shmmuh8-design.github.io/fatoorti/',
+  { id:'smartstudent', live:true, store:'', play:GP+'com.techlights.smartstudent', web:'',
+    name:['الطالب الذكي','Smart Student'], one:['صوّر درسك وراجع قبل الاختبار','Snap a lesson, review it fast'],
+    desc:['صوّر صفحة الدرس، ويطلع لك ملخص بأهم النقاط وبطاقات مراجعة واختبار قصير. للطلاب من الصف الثامن إلى الثاني عشر.','Snap a textbook page and get a summary, flashcards and a short quiz. For students in grades 8–12.'],
+    tags:[['تعليم','Education'],['مراجعة','Review'],['ذكاء اصطناعي','AI']], cat:'edu', iosSoon:true },
+  { id:'ostwanati', live:true, store:'', play:GP+'com.techlights.ostwanati', web:'',
+    name:['أسطوانتي','Ostwanati'], one:['غاز الطبخ لين باب بيتك','Cooking gas to your door'],
+    desc:['اختار ولايتك وحجم الأسطوانة، وتواصل مع موزّعي الغاز القريبين منك بالواتساب أو الاتصال. والموزّعين يسجّلون مجانًا.','Pick your wilayat and cylinder size, then contact nearby gas distributors by WhatsApp or call.'],
+    tags:[['خدمات','Services'],['غاز','Gas'],['واتساب','WhatsApp']], cat:'services' },
+  { id:'wasla', live:true, store:'', play:GP+'com.techlights.wasla', web:'',
+    name:['وصلة','Wasla'], one:['لعبة كلمات عربية','Arabic word game'],
+    desc:['وصّل الحروف وكوّن الكلمات في مراحل ممتعة تنشّط عقلك. مجانية وبدون إعلانات وتشتغل بدون نت.','Connect letters to form Arabic words across fun levels. Free, no ads, works offline.'],
+    tags:[['ألعاب','Games'],['كلمات','Words']], cat:'life' },
+  { id:'rukhsati', live:true, store:'', play:GP+'com.techlights.rukhsati', web:'',
+    name:['رخصتي','Rukhsati'], one:['تعليم السياقة','Driving lessons'],
+    desc:['حلقة وصل بين المتعلّمين ومعلّمي ومعلّمات السياقة في ولايتك، وتواصل معهم مباشرة.','Connects learners with driving instructors in their wilayat — contact them directly.'],
+    tags:[['تعليم','Education'],['سياقة','Driving']], cat:'edu' },
+  { id:'mawidi', live:true, store:'https://apps.apple.com/app/id6837787677', play:GP+'com.salemaljabri.mawidi', web:'',
+    name:['موعدي','Mawidi'], one:['حجز المواعيد','Appointment booking'],
+    desc:['احجز موعدك في العيادات والصالونات والمحلات بسهولة، وخلّ النشاط ينظّم مواعيده وطابوره.','Book appointments at clinics, salons and shops, and let businesses manage their schedule and queue.'],
+    tags:[['أعمال','Business'],['مواعيد','Booking']], cat:'biz' },
+  { id:'fatoorti', live:true, store:'https://apps.apple.com/app/id6834834851', play:'', web:'https://shmmuh8-design.github.io/fatoorti/',
     name:['فاتورتي','Fatoorti'], one:['فواتير وعروض أسعار','Invoices & quotes'],
     desc:['سوّ فواتيرك وعروض الأسعار بشعار نشاطك في ثواني، وتابع العربون والمتبقي، وأرسلها لعميلك PDF أو واتساب.','Create invoices and quotes with your logo in seconds, track deposits and balances, and send them as PDF or on WhatsApp.'],
     tags:[['أعمال','Business'],['فواتير','Invoices'],['واتساب','WhatsApp']], cat:'biz' },
-  { id:'manakh', live:true, store:'https://apps.apple.com/app/id6823329197', web:'',
+  { id:'manakh', live:true, store:'https://apps.apple.com/app/id6823329197', play:GP+'com.techlights.manakh', web:'',
     name:['مناخ','Manakh'], one:['الطقس والفلك والأنواء','Weather, sky & seasons'],
     desc:['طقس ولايتك لحظة بلحظة، مواقيت الصلاة والقبلة، الأنواء والتقويم الفلكي، ومشاهدات الطقس من المتابعين.','Live weather for your wilayat, prayer times and qibla, traditional seasons, and community weather sightings.'],
     tags:[['طقس','Weather'],['فلك','Astronomy'],['صلاة','Prayer']], cat:'life' },
-  { id:'suqya', live:true, store:'https://apps.apple.com/app/id6824513927', web:'https://shmmuh8-design.github.io/Suqya/',
+  { id:'suqya', live:true, store:'https://apps.apple.com/app/id6824513927', play:GP+'salimaljabri.suqya.com', web:'https://shmmuh8-design.github.io/Suqya/',
     name:['سُقيا','Suqya'], one:['صهريج ماي لين باب بيتك','Water tanker to your door'],
     desc:['اختار ولايتك وحجم الصهريج، وشوف أقرب الصهاريج وأسعارها، واطلب باتصال أو واتساب.','Pick your wilayat and tank size, compare nearby tankers and order by call or WhatsApp.'],
     tags:[['خدمات','Services'],['ماي','Water'],['واتساب','WhatsApp']], cat:'services' },
-  { id:'khidmati', live:false, store:'', web:'https://shmmuh8-design.github.io/Khidmati/',
+  { id:'mandoos', live:true, store:'https://apps.apple.com/app/id6826308408', play:'', web:'https://shmmuh8-design.github.io/mandoos/',
+    name:['السوق العام','Al Souq'], one:['بيع وشراء','Buy & sell'],
+    desc:['سوق عُماني للبيع والشراء بين الناس مباشرة: سيارات وأجهزة وأثاث وغيرها، مع قسم خاص للتراث والمقتنيات.','An Omani marketplace to buy and sell directly — cars, electronics, furniture and more, with a heritage section.'],
+    tags:[['تسوّق','Shopping'],['بيع وشراء','Classifieds']], cat:'life' },
+  { id:'speeddial', live:true, store:'https://apps.apple.com/app/id6839943147', play:'', web:'',
+    name:['اتصال سريع','Speed Dial'], one:['أهم أرقامك بضغطة','Your key contacts in one tap'],
+    desc:['حط أهم الناس في شاشة وحدة، وبضغطة تتصل أو ترسل واتساب أو رسالة.','Put your most important people on one screen — call, WhatsApp or message in one tap.'],
+    tags:[['أدوات','Tools'],['اتصال','Calls']], cat:'life' },
+  { id:'khidmati', live:false, store:'', play:'', web:'https://shmmuh8-design.github.io/Khidmati/',
     name:['خدماتي','Khidmati'], one:['صيانة المنازل','Home maintenance'],
     desc:['مؤسسات وفنيين للتكييف والكهرباء والسباكة والنجارة وغيرها، في كل الولايات، وتتواصل معهم مباشرة.','Companies and technicians for AC, electrical, plumbing, carpentry and more — contact them directly.'],
     tags:[['خدمات','Services'],['صيانة','Maintenance']], cat:'services' },
-  { id:'rukhsati', live:false, store:'', web:'https://shmmuh8-design.github.io/rukhsati/',
-    name:['رخصتي','Rukhsati'], one:['تعليم السياقة','Driving lessons'],
-    desc:['معلّمين ومعلّمات سياقة في ولايتك، أسعار واضحة، وطلب حصص بالواتساب، أو سجّل طلبك وخلّهم يتواصلون معك.','Driving instructors in your wilayat with clear prices; request lessons on WhatsApp or post a request.'],
-    tags:[['تعليم','Education'],['سياقة','Driving']], cat:'edu' },
-  { id:'mandoos', live:true, store:'https://apps.apple.com/app/id6826308408', web:'https://shmmuh8-design.github.io/mandoos/',
-    name:['المندوس','Al Mandoos'], one:['سوق التراث والمقتنيات','Heritage & antiques market'],
-    desc:['بيع وشراء التراث العُماني والمقتنيات القديمة: خناجر، فضيات، مناديس وتحف، بين البائع والمشتري مباشرة.','Buy and sell Omani heritage and collectibles directly between buyers and sellers.'],
-    tags:[['تسوّق','Shopping'],['تراث','Heritage']], cat:'life' },
 ];
 const CATS = [['all',['الكل','All']],['services',['خدمات','Services']],['biz',['أعمال','Business']],['life',['نمط حياة','Lifestyle']],['edu',['تعليم','Education']]];
 let EN = /^en/i.test(navigator.language||'') && !/^ar/i.test(navigator.language||'');
@@ -208,7 +231,9 @@ function draw(){
     el('p',{class:'desc',text:T(a.desc)}),
     el('div',{class:'chips'}, ...a.tags.map(t => el('span',{text:T(t)}))),
     el('div',{class:'acts'},
-      el('a',{class:'store'+(a.live?'':' off'),href:a.store||'#',target:'_blank',rel:'noopener',text:a.live?T(['حمّله من App Store','Get it on App Store']):T(['قريبًا في App Store','Coming to App Store'])}),
+      a.store ? el('a',{class:'store',href:a.store,target:'_blank',rel:'noopener',text:T([' App Store',' App Store'])}) : (a.iosSoon ? el('a',{class:'store off',href:'#',text:T(['قريبًا في App Store','Coming to App Store'])}) : null),
+      a.play ? el('a',{class:'store play',href:a.play,target:'_blank',rel:'noopener',text:T(['▶ Google Play','▶ Google Play'])}) : null,
+      (!a.store && !a.play) ? el('a',{class:'store off',href:'#',text:T(['قريبًا','Coming soon'])}) : null,
       el('a',{href:a.id+'/',text:T(['التفاصيل','Details'])})))));
   document.getElementById('nApps').textContent = APPS.length;
 }
