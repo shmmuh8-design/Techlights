@@ -75,7 +75,8 @@ async function wilayat(w) {
     emergency: [{ name: 'الطوارئ (شرطة، إسعاف، إطفاء)', phone: '9999' }].concat(AM.SOS.map(s => ({ name: s.n, phone: s.t, details: s.d }))),
     hospitals: AM.HOSP.map(h => ({ name: h.n, area: h.a, phones: h.nums.map(([l, t]) => ({ label: l, phone: t })) })),
     police: AM.POL.map(p => ({ name: p.n, area: p.a, emergency: '9999' })),
-    government: AM.GOV.map(g => ({ name: g.n, url: g.u }))
+    government: AM.GOV.map(g => ({ name: g.n, url: g.u })),
+    heritage: AM.SITES.map(x => ({ name: x.n, nameEn: x.en, wilayat: (AM.W.find(w => w.k === x.w) || {}).n, type: AM.STYPE[x.type][0], about: x.d }))
   };
 
   /* النسخة النصية */
@@ -112,6 +113,10 @@ async function wilayat(w) {
   L.push('');
   L.push('==== مراكز الشرطة في محافظة مسقط ====');
   data.police.forEach(p => L.push(`${p.name} (${p.area}) — للبلاغات الطارئة 9999`));
+  L.push('');
+  L.push('==== القلاع والحصون والمعالم التاريخية ====');
+  data.heritage.forEach(x => L.push(`${x.name} (${x.nameEn}) — ولاية ${x.wilayat} · ${x.type}: ${x.about}`));
+  L.push('صفحة المعالم: https://techlights.app/ain-muscat/heritage.html');
   L.push('');
   L.push('==== الجهات الحكومية (المواقع الرسمية) ====');
   data.government.forEach(g => L.push(`${g.name}: ${g.url}`));

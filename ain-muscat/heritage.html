@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1f2d">
+<title data-en="Forts &amp; landmarks of Muscat — Ain Muscat">القلاع والحصون والمعالم في مسقط — عين مسقط</title>
+<meta name="description" content="دليل القلاع والحصون والمتاحف والمعالم التاريخية في ولايات محافظة مسقط: الجلالي، الميراني، قلعة مطرح، حصن السيب، قريات وغيرها. Forts, museums and historic landmarks of Muscat Governorate.">
+<link rel="stylesheet" href="am.css">
+</head>
+<body data-page="heritage">
+<div id="shell"></div>
+
+<main class="wrap">
+  <section style="padding-top:6px">
+    <h2 style="margin:8px 0 0;font-size:24px" data-en="🏰 Forts, castles &amp; landmarks">🏰 القلاع والحصون والمعالم</h2>
+    <p class="intro" data-en="Muscat Governorate’s history in stone: Portuguese-era forts, old walls, museums and landmarks across its wilayats.">تاريخ محافظة مسقط بالحجر: قلاع من القرن السادس عشر، أسوار قديمة، متاحف ومعالم في ولاياتها.</p>
+    <div class="filters" id="fW" role="tablist" aria-label="الولاية" data-en-label="Wilayat"></div>
+    <div class="filters" id="fT" style="padding-top:0" role="tablist" aria-label="النوع" data-en-label="Type"></div>
+  </section>
+  <div id="sites" aria-live="polite"></div>
+  <p class="note" data-en="Visiting times and entry change — check before you go, and respect the dress code at mosques and heritage sites.">أوقات الزيارة والدخول تتغير، تأكد قبل ما تروح، والتزم باللباس المحتشم في الجوامع والمواقع التراثية.</p>
+</main>
+
+<footer>
+  <p data-en="&lt;b&gt;Ain Muscat&lt;/b&gt; is an independent platform, not affiliated with any government entity.">
+    <b>عين مسقط</b> منصة مستقلة، وغير تابعة لأي جهة حكومية.</p>
+  <p data-en="By &lt;a href=&quot;https://techlights.app/&quot;&gt;TechLights&lt;/a&gt; · Omani apps">من <a href="https://techlights.app/">أضواء التقنية</a> · تطبيقات عُمانية</p>
+</footer>
+
+<script src="core.js"></script>
+<script src="shell.js"></script>
+<script>
+{
+AMUI.init();
+const $ = id => document.getElementById(id);
+const t = (a, e) => AMUI.t(a, e);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const { W, SITES, STYPE, TZ } = AM;
+const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+let fw = 'all', ft = 'all';
+
+/* small hand-drawn header per type (no photos) */
+function art(type, i){
+  const sky = ['#173a52', '#1b4560', '#204a63'][i % 3];
+  const sand = '#c98b4b', stone = '#e3b04b', dark = '#0d1f2d';
+  let g = '';
+  if (type === 'fort') g = `<rect x="120" y="58" width="120" height="60" fill="${stone}"/><rect x="100" y="40" width="40" height="78" rx="4" fill="${stone}"/><rect x="220" y="44" width="36" height="74" rx="4" fill="${stone}"/>
+    ${[0,1,2,3,4].map(k => `<rect x="${124 + k * 24}" y="50" width="12" height="10" fill="${stone}"/>`).join('')}<rect x="168" y="86" width="22" height="32" rx="11" fill="${dark}"/><rect x="112" y="60" width="8" height="12" fill="${dark}"/><rect x="232" y="62" width="8" height="12" fill="${dark}"/>`;
+  else if (type === 'palace') g = `<rect x="110" y="64" width="140" height="54" fill="${stone}"/>${[0,1,2,3,4,5].map(k => `<rect x="${118 + k * 22}" y="56" width="10" height="62" fill="#3a7bd5"/>`).join('')}<rect x="104" y="56" width="152" height="10" fill="${stone}"/>`;
+  else if (type === 'museum') g = `<polygon points="180,32 250,62 110,62" fill="${stone}"/><rect x="114" y="62" width="132" height="8" fill="${stone}"/>${[0,1,2,3,4].map(k => `<rect x="${122 + k * 26}" y="72" width="10" height="40" fill="${stone}"/>`).join('')}<rect x="110" y="112" width="140" height="8" fill="${stone}"/>`;
+  else g = `<rect x="150" y="70" width="60" height="48" fill="${stone}"/><path d="M150 70 Q180 26 210 70Z" fill="${stone}"/><rect x="226" y="34" width="10" height="84" fill="${stone}"/><circle cx="231" cy="30" r="6" fill="${stone}"/><rect x="172" y="92" width="16" height="26" rx="8" fill="${dark}"/>`;
+  return `<svg class="art" viewBox="0 0 360 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="360" height="118" fill="${sky}"/><circle cx="300" cy="30" r="14" fill="#f3cf7a" opacity=".85"/><path d="M0 96 Q60 70 120 92 T240 88 T360 90 V118 H0Z" fill="#12293a"/>${g}<rect y="114" width="360" height="4" fill="${sand}"/></svg>`;
+}
+
+function filters(){
+  const wl = [{ k:'all', n:'كل الولايات', en:'All wilayats' }].concat(W.filter(w => SITES.some(s => s.w === w.k)));
+  $('fW').innerHTML = wl.map(w => `<button class="chip ${fw === w.k ? 'on' : ''}" role="tab" aria-selected="${fw === w.k}" data-k="${w.k}">${esc(t(w.n, w.en))}</button>`).join('');
+  const tl = [['all', ['الكل', 'All']]].concat(Object.entries(STYPE).filter(([k]) => SITES.some(s => s.type === k)));
+  $('fT').innerHTML = tl.map(([k, v]) => `<button class="chip ${ft === k ? 'on' : ''}" role="tab" aria-selected="${ft === k}" data-k="${k}">${esc(t(v[0], v[1]))}</button>`).join('');
+  $('fW').querySelectorAll('button').forEach(b => b.onclick = () => { fw = b.dataset.k; filters(); list(); });
+  $('fT').querySelectorAll('button').forEach(b => b.onclick = () => { ft = b.dataset.k; filters(); list(); });
+}
+function list(){
+  const xs = SITES.filter(s => (fw === 'all' || s.w === fw) && (ft === 'all' || s.type === ft));
+  $('sites').innerHTML = xs.length ? xs.map((s, i) => {
+    const w = W.find(x => x.k === s.w);
+    return `<article class="site" id="${s.k}">${art(s.type, i)}<div class="bd">
+      <h2>${esc(t(s.n, s.en))}</h2>
+      <div class="meta"><span>📍 ${esc(t(w.n, w.en))}</span><span>${esc(t(STYPE[s.type][0], STYPE[s.type][1]))}</span><span lang="${AMUI.lang === 'en' ? 'ar' : 'en'}">${esc(t(s.en, s.n))}</span></div>
+      <p>${esc(t(s.d, s.den))}</p>
+      <a class="call gh" href="${maps(s.m)}" target="_blank" rel="noopener">📍 ${t('افتح في الخريطة', 'Open in Maps')}</a>
+    </div></article>`;
+  }).join('') : `<p class="intro">${t('ما فيه معالم بهالاختيار', 'No landmarks for this filter')}</p>`;
+}
+function clock(){
+  const d = new Date(), now = new Date(d.getTime() + (d.getTimezoneOffset() + TZ * 60) * 60000);
+  $('clk').textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  $('dt').textContent = new Intl.DateTimeFormat(AMUI.lang === 'en' ? 'en-GB' : 'ar-OM-u-nu-latn', { weekday:'long', day:'numeric', month:'long' }).format(now);
+}
+AMUI.onLang(() => { filters(); list(); clock(); });
+filters(); list(); clock(); setInterval(clock, 30000);
+}
+</script>
+</body>
+</html>

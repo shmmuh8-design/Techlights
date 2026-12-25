@@ -2,53 +2,53 @@
 var AM = (function(){
 const TZ = 4;
 const W = [
-  { k:'muscat', n:'مسقط', lat:23.6143, lng:58.5925, sea:[23.65,58.62] },
-  { k:'muttrah', n:'مطرح', lat:23.6155, lng:58.5640, sea:[23.65,58.58] },
-  { k:'bawshar', n:'بوشر', lat:23.5800, lng:58.4000, sea:[23.64,58.46] },
-  { k:'seeb', n:'السيب', lat:23.6703, lng:58.1890, sea:[23.71,58.19] },
-  { k:'amerat', n:'العامرات', lat:23.5230, lng:58.4950, sea:[23.65,58.62] },
-  { k:'quriyat', n:'قريات', lat:23.2640, lng:58.9170, sea:[23.30,58.96] }
+  { k:'muscat', n:'مسقط', en:'Muscat', lat:23.6143, lng:58.5925, sea:[23.65,58.62] },
+  { k:'muttrah', n:'مطرح', en:'Muttrah', lat:23.6155, lng:58.5640, sea:[23.65,58.58] },
+  { k:'bawshar', n:'بوشر', en:'Bawshar', lat:23.5800, lng:58.4000, sea:[23.64,58.46] },
+  { k:'seeb', n:'السيب', en:'Seeb', lat:23.6703, lng:58.1890, sea:[23.71,58.19] },
+  { k:'amerat', n:'العامرات', en:'Al Amerat', lat:23.5230, lng:58.4950, sea:[23.65,58.62] },
+  { k:'quriyat', n:'قريات', en:'Quriyat', lat:23.2640, lng:58.9170, sea:[23.30,58.96] }
 ];
 
 const SOS = [
-  { i:'💧', n:'بلاغات المياه', d:'انقطاع أو تسرب المياه', t:'1442' },
-  { i:'⚡', n:'بلاغات الكهرباء', d:'انقطاع أو أعطال الكهرباء', t:'80070008' },
-  { i:'🩺', n:'مركز اتصال وزارة الصحة', d:'استفسارات ومواعيد · 7:30 ص – 9:30 م', t:'1212' },
-  { i:'☎️', n:'خدمة عملاء وزارة الصحة', d:'رقم الخدمة العام', t:'24441999' }
+  { i:'💧', n:'بلاغات المياه', en:'Water reports', d:'انقطاع أو تسرب المياه', den:'Water outages or leaks', t:'1442' },
+  { i:'⚡', n:'بلاغات الكهرباء', en:'Electricity reports', d:'انقطاع أو أعطال الكهرباء', den:'Power outages or faults', t:'80070008' },
+  { i:'🩺', n:'مركز اتصال وزارة الصحة', en:'Ministry of Health call centre', d:'استفسارات ومواعيد · 7:30 ص – 9:30 م', den:'Enquiries & appointments · 7:30 am – 9:30 pm', t:'1212' },
+  { i:'☎️', n:'خدمة عملاء وزارة الصحة', en:'Ministry of Health customer service', d:'رقم الخدمة العام', den:'General service line', t:'24441999' }
 ];
 
 const HOSP = [
-  { n:'المستشفى السلطاني', a:'بوشر · مقابل مجمع السلطان قابوس الرياضي', nums:[['المقسم','24599000']], m:'المستشفى السلطاني مسقط' },
-  { n:'مستشفى خولة', a:'مسقط · الوطية', nums:[['المقسم','22501000'],['الطوارئ','22503625']], m:'مستشفى خولة مسقط' },
-  { n:'مستشفى النهضة', a:'مطرح · روي، مقابل حلة السعد', nums:[['المقسم','22503333']], m:'مستشفى النهضة روي' },
-  { n:'مستشفى جامعة السلطان قابوس', a:'السيب · الخوض', nums:[['المقسم','24147777']], m:'مستشفى جامعة السلطان قابوس' },
-  { n:'مستشفى المسرة', a:'الطب النفسي وعلاج الإدمان', nums:[['المقسم','24873000'],['طوارئ نفسية','24873268']], m:'مستشفى المسرة مسقط' },
-  { n:'مستشفى قريات', a:'قريات', nums:[['خدمة عملاء الصحة','24441999']], m:'مستشفى قريات' }
+  { n:'المستشفى السلطاني', en:'Royal Hospital', a:'بوشر · مقابل مجمع السلطان قابوس الرياضي', aen:'Bawshar · opposite Sultan Qaboos Sports Complex', nums:[['المقسم','24599000','Switchboard']], m:'المستشفى السلطاني مسقط' },
+  { n:'مستشفى خولة', en:'Khoula Hospital', a:'مسقط · الوطية', aen:'Muscat · Al Wattayah', nums:[['المقسم','22501000','Switchboard'],['الطوارئ','22503625','Emergency']], m:'مستشفى خولة مسقط' },
+  { n:'مستشفى النهضة', en:'Al Nahdha Hospital', a:'مطرح · روي، مقابل حلة السعد', aen:'Muttrah · Ruwi, opposite Hillat Al Saad', nums:[['المقسم','22503333','Switchboard']], m:'مستشفى النهضة روي' },
+  { n:'مستشفى جامعة السلطان قابوس', en:'Sultan Qaboos University Hospital', a:'السيب · الخوض', aen:'Seeb · Al Khoudh', nums:[['المقسم','24147777','Switchboard']], m:'مستشفى جامعة السلطان قابوس' },
+  { n:'مستشفى المسرة', en:'Al Masarra Hospital', a:'الطب النفسي وعلاج الإدمان', aen:'Psychiatry & addiction treatment', nums:[['المقسم','24873000','Switchboard'],['طوارئ نفسية','24873268','Psychiatric emergency']], m:'مستشفى المسرة مسقط' },
+  { n:'مستشفى قريات', en:'Quriyat Hospital', a:'قريات', aen:'Quriyat', nums:[['خدمة عملاء الصحة','24441999','MOH customer service']], m:'مستشفى قريات' }
 ];
 
 const POL = [
-  { n:'قيادة شرطة محافظة مسقط', a:'القرم · المقر العام لشرطة عُمان السلطانية', m:'قيادة شرطة محافظة مسقط القرم' },
-  { n:'مراكز الشرطة في ولاية مسقط', a:'مسقط القديمة وما حولها', m:'مركز شرطة مسقط' },
-  { n:'مراكز الشرطة في ولاية مطرح', a:'مطرح · روي · الوادي الكبير', m:'مركز شرطة مطرح' },
-  { n:'مراكز الشرطة في ولاية بوشر', a:'القرم · الخوير · الغبرة · العذيبة', m:'مركز شرطة بوشر' },
-  { n:'مراكز الشرطة في ولاية السيب', a:'السيب · المعبيلة · الخوض · الموالح', m:'مركز شرطة السيب' },
-  { n:'مراكز الشرطة في ولاية العامرات', a:'العامرات', m:'مركز شرطة العامرات' },
-  { n:'مراكز الشرطة في ولاية قريات', a:'قريات', m:'مركز شرطة قريات' }
+  { n:'قيادة شرطة محافظة مسقط', en:'Muscat Governorate Police Command', a:'القرم · المقر العام لشرطة عُمان السلطانية', aen:'Qurum · Royal Oman Police headquarters', m:'قيادة شرطة محافظة مسقط القرم' },
+  { n:'مراكز الشرطة في ولاية مسقط', en:'Police stations in Muscat wilayat', a:'مسقط القديمة وما حولها', aen:'Old Muscat and surroundings', m:'مركز شرطة مسقط' },
+  { n:'مراكز الشرطة في ولاية مطرح', en:'Police stations in Muttrah', a:'مطرح · روي · الوادي الكبير', aen:'Muttrah · Ruwi · Wadi Kabir', m:'مركز شرطة مطرح' },
+  { n:'مراكز الشرطة في ولاية بوشر', en:'Police stations in Bawshar', a:'القرم · الخوير · الغبرة · العذيبة', aen:'Qurum · Al Khuwair · Ghubrah · Azaiba', m:'مركز شرطة بوشر' },
+  { n:'مراكز الشرطة في ولاية السيب', en:'Police stations in Seeb', a:'السيب · المعبيلة · الخوض · الموالح', aen:'Seeb · Maabilah · Al Khoudh · Al Mawaleh', m:'مركز شرطة السيب' },
+  { n:'مراكز الشرطة في ولاية العامرات', en:'Police stations in Al Amerat', a:'العامرات', aen:'Al Amerat', m:'مركز شرطة العامرات' },
+  { n:'مراكز الشرطة في ولاية قريات', en:'Police stations in Quriyat', a:'قريات', aen:'Quriyat', m:'مركز شرطة قريات' }
 ];
 
 const GOV = [
-  { i:'🌐', n:'البوابة الموحدة للخدمات الحكومية', u:'https://gov.om' },
-  { i:'🏙️', n:'محافظة مسقط', u:'https://gov.om/muscat-governorate' },
-  { i:'👮', n:'شرطة عُمان السلطانية', u:'https://www.rop.gov.om' },
-  { i:'🏥', n:'وزارة الصحة', u:'https://www.moh.gov.om' },
-  { i:'🏗️', n:'بلدية مسقط', u:'https://www.mm.gov.om' },
-  { i:'⛅', n:'الأرصاد العُمانية', u:'https://met.gov.om' },
-  { i:'🎓', n:'وزارة التربية والتعليم', u:'https://home.moe.gov.om' },
-  { i:'🕌', n:'وزارة الأوقاف والشؤون الدينية', u:'https://www.mara.gov.om' },
-  { i:'💼', n:'وزارة التجارة والصناعة وترويج الاستثمار', u:'https://www.business.gov.om' },
-  { i:'🏠', n:'وزارة الإسكان والتخطيط العمراني', u:'https://eservices.housing.gov.om' },
-  { i:'⚖️', n:'وزارة العدل والشؤون القانونية', u:'https://www.mjla.gov.om' },
-  { i:'🤝', n:'وزارة التنمية الاجتماعية', u:'https://www.mosd.gov.om' }
+  { i:'🌐', n:'البوابة الموحدة للخدمات الحكومية', en:'Unified government services portal', u:'https://gov.om' },
+  { i:'🏙️', n:'محافظة مسقط', en:'Muscat Governorate', u:'https://gov.om/muscat-governorate' },
+  { i:'👮', n:'شرطة عُمان السلطانية', en:'Royal Oman Police', u:'https://www.rop.gov.om' },
+  { i:'🏥', n:'وزارة الصحة', en:'Ministry of Health', u:'https://www.moh.gov.om' },
+  { i:'🏗️', n:'بلدية مسقط', en:'Muscat Municipality', u:'https://www.mm.gov.om' },
+  { i:'⛅', n:'الأرصاد العُمانية', en:'Oman Meteorology', u:'https://met.gov.om' },
+  { i:'🎓', n:'وزارة التربية والتعليم', en:'Ministry of Education', u:'https://home.moe.gov.om' },
+  { i:'🕌', n:'وزارة الأوقاف والشؤون الدينية', en:'Ministry of Endowments and Religious Affairs', u:'https://www.mara.gov.om' },
+  { i:'💼', n:'وزارة التجارة والصناعة وترويج الاستثمار', en:'Ministry of Commerce, Industry and Investment Promotion', u:'https://www.business.gov.om' },
+  { i:'🏠', n:'وزارة الإسكان والتخطيط العمراني', en:'Ministry of Housing and Urban Planning', u:'https://eservices.housing.gov.om' },
+  { i:'⚖️', n:'وزارة العدل والشؤون القانونية', en:'Ministry of Justice and Legal Affairs', u:'https://www.mjla.gov.om' },
+  { i:'🤝', n:'وزارة التنمية الاجتماعية', en:'Ministry of Social Development', u:'https://www.mosd.gov.om' }
 ];
 
 /* ---------- prayer times ---------- */
@@ -70,7 +70,7 @@ function times(date, lat, lng){
   const asrA = -Math.atan(1 / (1 + Math.tan(Math.abs(lat - decl) * d2r))) * r2d;
   return { fajr:noon - T(18), sunrise:noon - T(0.833), dhuhr:noon + 1 / 60, asr:noon + T(asrA), maghrib:noon + T(0.833) + 1 / 60, isha:noon + T(18) };
 }
-const PN = [['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+const PN = [['fajr','الفجر','Fajr'],['sunrise','الشروق','Sunrise'],['dhuhr','الظهر','Dhuhr'],['asr','العصر','Asr'],['maghrib','المغرب','Maghrib'],['isha','العشاء','Isha']];
 
 /* ---------- moon ---------- */
 function moonInfo(date){
@@ -78,14 +78,64 @@ function moonInfo(date){
   const age = (((date.getTime() / 86400000 - ref) % syn) + syn) % syn;
   const illum = (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
   const names = ['محاق','هلال متزايد','تربيع أول','أحدب متزايد','بدر','أحدب متناقص','تربيع أخير','هلال متناقص'];
+  const namesEn = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
   const idx = Math.floor(((age / syn) * 8) + 0.5) % 8;
-  return { age, illum, name:names[idx], waxing: age < syn / 2 };
+  return { age, illum, name:names[idx], nameEn:namesEn[idx], waxing: age < syn / 2 };
 }
 /* ---------- weather codes ---------- */
-const WC = c => c === 0 ? 'صافٍ' : c <= 2 ? 'غائم جزئيًا' : c === 3 ? 'غائم' : c <= 48 ? 'ضباب' : c <= 57 ? 'رذاذ' : c <= 67 ? 'أمطار' : c <= 77 ? 'ثلوج' : c <= 82 ? 'زخات مطر' : c <= 99 ? 'عواصف رعدية' : '—';
-const DIR = d => ['شمالية','شمالية شرقية','شرقية','جنوبية شرقية','جنوبية','جنوبية غربية','غربية','شمالية غربية'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
-const SEA = h => h < 0.5 ? 'هادئ' : h < 1.25 ? 'خفيف إلى متوسط الموج' : h < 2.5 ? 'متوسط إلى مضطرب' : h < 4 ? 'مضطرب' : 'هائج';
+const WC = (c, en) => { const i = c === 0 ? 0 : c <= 2 ? 1 : c === 3 ? 2 : c <= 48 ? 3 : c <= 57 ? 4 : c <= 67 ? 5 : c <= 77 ? 6 : c <= 82 ? 7 : c <= 99 ? 8 : 9;
+  return (en ? ['Clear','Partly cloudy','Cloudy','Fog','Drizzle','Rain','Snow','Showers','Thunderstorms','—'] : ['صافٍ','غائم جزئيًا','غائم','ضباب','رذاذ','أمطار','ثلوج','زخات مطر','عواصف رعدية','—'])[i]; };
+const DIR = (d, en) => (en ? ['north','north-east','east','south-east','south','south-west','west','north-west'] : ['شمالية','شمالية شرقية','شرقية','جنوبية شرقية','جنوبية','جنوبية غربية','غربية','شمالية غربية'])[Math.round(((d % 360) + 360) % 360 / 45) % 8];
+const SEA = (h, en) => { const i = h < 0.5 ? 0 : h < 1.25 ? 1 : h < 2.5 ? 2 : h < 4 ? 3 : 4; return (en ? ['calm','slight to moderate','moderate to rough','rough','very rough'] : ['هادئ','خفيف إلى متوسط الموج','متوسط إلى مضطرب','مضطرب','هائج'])[i]; };
 
-return { W, SOS, HOSP, POL, GOV, TZ, times, PN, moonInfo, WC, DIR, SEA };
+
+/* ---------- القلاع والحصون والمعالم ---------- */
+const SITES = [
+  { k:'jalali', w:'muscat', type:'fort', n:'قلعة الجلالي', en:'Al Jalali Fort', m:'Al Jalali Fort Muscat',
+    d:'تحرس ميناء مسقط القديمة من الشرق. بناها البرتغاليون في ثمانينيات القرن السادس عشر على أساسات حصن عُماني أقدم، ورُمّمت وصارت متحفًا خاصًا للتراث العُماني. تُشاهد من الخارج.',
+    den:'Guards the eastern side of Old Muscat harbour. Built by the Portuguese in the 1580s on the foundations of an earlier Omani fort; restored as a private museum of Omani heritage. Best viewed from outside.' },
+  { k:'mirani', w:'muscat', type:'fort', n:'قلعة الميراني', en:'Al Mirani Fort', m:'Al Mirani Fort Muscat',
+    d:'توأم قلعة الجلالي على الجهة الغربية من الميناء، أُعيد بناؤها حصنًا عام 1588م، واعتنى بترميمها اليعاربة والبوسعيديون.',
+    den:'Twin of Al Jalali on the west side of the harbour. Rebuilt as a fort in 1588 and later restored under the Ya’ariba and Al Busaidi.' },
+  { k:'alam', w:'muscat', type:'palace', n:'قصر العلم', en:'Al Alam Palace', m:'Al Alam Palace Muscat',
+    d:'القصر الرسمي للاحتفالات في قلب مسقط القديمة بواجهته الزرقاء والذهبية المميزة، ويُشاهد من الخارج.',
+    den:'The ceremonial palace at the heart of Old Muscat, known for its blue-and-gold facade. Viewed from outside.' },
+  { k:'zubair', w:'muscat', type:'museum', n:'متحف بيت الزبير', en:'Bait Al Zubair Museum', m:'Bait Al Zubair Museum',
+    d:'متحف ومركز ثقافي خاص افتُتح عام 1998م في مسقط القديمة، يعرض الحِرف والأزياء والأسلحة والمقتنيات العُمانية.',
+    den:'A private museum and cultural centre in Old Muscat, opened in 1998, showing Omani crafts, costumes, weapons and collections.' },
+  { k:'national', w:'muscat', type:'museum', n:'المتحف الوطني', en:'National Museum', m:'National Museum Oman',
+    d:'المؤسسة الثقافية الأبرز في عُمان، افتُتح في 30 يوليو 2016م مقابل قصر العلم، ويحكي تاريخ عُمان من أقدم الاستيطان إلى اليوم.',
+    den:'Oman’s flagship cultural institution, opened on 30 July 2016 opposite Al Alam Palace, telling Oman’s story from the earliest settlement to today.' },
+  { k:'walls', w:'muscat', type:'landmark', n:'سور مسقط القديم وبوابته', en:'Old Muscat walls & gate', m:'Muscat Gate Museum',
+    d:'أجزاء من سور المدينة القديم تتلوّى على التلال بأبراج المراقبة، وعند البوابة متحف صغير يحكي تاريخ مسقط.',
+    den:'Sections of the old city wall wind up the hills with watchtowers; a small museum at the gate tells Muscat’s history.' },
+  { k:'muttrahfort', w:'muttrah', type:'fort', n:'قلعة مطرح', en:'Muttrah Fort', m:'Muttrah Fort',
+    d:'تعتلي جبلًا فوق ميناء مطرح وتحرس الطريق إلى مسقط القديمة، ويعود تاريخها إلى القرن السادس عشر، وهي من أشهر معالم مطرح.',
+    den:'Perched on a hill above Muttrah harbour, guarding the road to Old Muscat. Dates back to the 16th century and is an icon of Muttrah.' },
+  { k:'souq', w:'muttrah', type:'landmark', n:'سوق مطرح', en:'Muttrah Souq', m:'Muttrah Souq',
+    d:'من أقدم الأسواق التقليدية في عُمان على كورنيش مطرح: لبان وفضيات وأقمشة وعطور وحِرف.',
+    den:'One of Oman’s oldest traditional markets on the Muttrah Corniche: frankincense, silver, fabrics, perfumes and crafts.' },
+  { k:'baitfalaj', w:'muttrah', type:'museum', n:'متحف قوات السلطان المسلحة (حصن بيت الفلج)', en:'Sultan’s Armed Forces Museum (Bait Al Falaj)', m:'Sultan Armed Forces Museum Bait Al Falaj',
+    d:'في روي، داخل حصن بيت الفلج الذي بُني عام 1845م، ويعرض التاريخ العسكري لعُمان.',
+    den:'In Ruwi, housed in Bait Al Falaj fort built in 1845, presenting Oman’s military history.' },
+  { k:'grandmosque', w:'bawshar', type:'landmark', n:'جامع السلطان قابوس الأكبر', en:'Sultan Qaboos Grand Mosque', m:'Sultan Qaboos Grand Mosque',
+    d:'أكبر جوامع عُمان وأحد أجمل معالمها المعمارية، بثريّاته وسجّاده ونقوشه. التزم باللباس المحتشم وأوقات زيارة غير المسلمين.',
+    den:'Oman’s largest mosque and one of its finest buildings, famed for its chandelier, carpet and carvings. Modest dress required; check visiting hours for non-Muslims.' },
+  { k:'opera', w:'bawshar', type:'landmark', n:'دار الأوبرا السلطانية مسقط', en:'Royal Opera House Muscat', m:'Royal Opera House Muscat',
+    d:'صرح ثقافي في شاطئ القرم يجمع بين العمارة العُمانية الحديثة والفنون العالمية.',
+    den:'A cultural landmark in Shatti Al Qurum blending modern Omani architecture with world-class performing arts.' },
+  { k:'seebfort', w:'seeb', type:'fort', n:'حصن السيب', en:'Al Seeb Fort', m:'Seeb Fort',
+    d:'من أبرز المعالم التاريخية في محافظة مسقط، عمره أكثر من قرنين، وكان مقرًا لمكتب الوالي حتى 1994م، ورُمّم ليبرز طابعه المعماري التقليدي.',
+    den:'A prominent historic landmark of Muscat Governorate, over two centuries old. It housed the Wali’s office until 1994 and has been restored to its traditional character.' },
+  { k:'quriyatfort', w:'quriyat', type:'fort', n:'حصن قريات', en:'Quriyat Fort', m:'Quriyat Fort',
+    d:'حصن تاريخي في قلب ولاية قريات الساحلية، شاهد على تاريخها البحري والتجاري.',
+    den:'A historic fort in the heart of coastal Quriyat, witness to its maritime and trading past.' },
+  { k:'sirah', w:'quriyat', type:'landmark', n:'برج الصيرة', en:'Al Sirah Tower', m:'Al Sirah Tower Quriyat',
+    d:'برج مراقبة قديم فوق صخرة على البحر عند قريات، ومن أجمل مواقع التصوير وقت الغروب والمد.',
+    den:'An old watchtower on a rock by the sea in Quriyat — a favourite photo spot at sunset and high tide.' }
+];
+const STYPE = { fort:['قلاع وحصون','Forts & castles'], palace:['قصر','Palace'], museum:['متحف','Museum'], landmark:['معلم','Landmark'] };
+
+return { W, SOS, HOSP, POL, GOV, SITES, STYPE, TZ, times, PN, moonInfo, WC, DIR, SEA };
 })();
 if (typeof module !== 'undefined') module.exports = AM;
