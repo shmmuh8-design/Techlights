@@ -156,8 +156,54 @@ const SOUQS = [
     d:'على الساحل قرب سوق السيب. روح الصبح بدري وتلقى السمك طالع للتو من قوارب الصيادين.',
     den:'On the coast by Seeb Souq. Go early in the morning for fish straight off the fishermen’s boats.' }
 ];
-const STYPE = { fort:['قلاع وحصون','Forts & castles'], palace:['قصر','Palace'], museum:['متحف','Museum'], landmark:['معلم','Landmark'], souq:['سوق تقليدي','Traditional souq'], fish:['سوق السمك','Fish market'], weekly:['سوق أسبوعي','Weekly market'] };
 
-return { W, SOS, HOSP, POL, GOV, SITES, SOUQS, STYPE, TZ, times, PN, moonInfo, WC, DIR, SEA };
+/* ---------- الشواطئ والحدائق ---------- */
+const NATURE = [
+  { k:'qurumbeach', w:'bawshar', type:'beach', n:'شاطئ القرم', en:'Qurum Beach', m:'Qurum Beach Muscat',
+    d:'أشهر شواطئ مسقط وأحبها للناس، رمل ذهبي ممتد حوالي 4 كم، مناسب للمشي والسباحة، ووجهة معروفة لمشاهدة الغروب.',
+    den:'Muscat’s best-loved city beach — about 4 km of golden sand for walks and swimming, and a favourite sunset spot.' },
+  { k:'azaiba', w:'bawshar', type:'beach', n:'شاطئ العذيبة', en:'Azaiba Beach', m:'Azaiba Beach Muscat',
+    d:'واجهة بحرية طويلة يرتادها الأهالي للمشي والجلسات العائلية، خاصة في العطل ونهاية الأسبوع.',
+    den:'A long waterfront popular with residents for walks and family evenings, especially at weekends and holidays.' },
+  { k:'almouj', w:'seeb', type:'beach', n:'شاطئ الموج', en:'Al Mouj Beach', m:'Al Mouj Beach Muscat',
+    d:'شاطئ مرتب جنب مارينا الموج، فيه مطاعم ومقاهي قريبة، ومياهه هادئة غالبًا.',
+    den:'A groomed beach beside the Al Mouj marina, with restaurants and cafés nearby and usually calm water.' },
+  { k:'seebcorniche', w:'seeb', type:'beach', n:'كورنيش السيب', en:'Seeb Corniche', m:'Seeb Corniche',
+    d:'كورنيش بطول حوالي 2 كم بمساحات مشجرة للمشي والجلوس على البحر، وتشوف فيه الصيادين وقواربهم، وقريب من سوق السيب.',
+    den:'A 2 km landscaped corniche for walking by the sea and watching the fishermen, close to Seeb Souq.' },
+  { k:'kalbuh', w:'muttrah', type:'park', n:'حديقة وخليج كلبوه', en:'Kalbuh Bay Park', m:'Kalbuh Bay Park',
+    d:'حديقة تمتد داخل البحر في نهاية كورنيش مطرح، وقفة حلوة بين مطرح ومسقط القديمة، وفيها شاطئ عام صغير.',
+    den:'A park jutting into the sea at the end of the Muttrah Corniche — a good stop between Muttrah and Old Muscat, with a small public beach.' },
+  { k:'qantab', w:'muscat', type:'beach', n:'شاطئ قنتب', en:'Qantab Beach', m:'Qantab Beach',
+    d:'قرية صيادين على خليج صغير بين البستان والخيران، ومنها تنطلق رحلات القوارب للخلجان القريبة.',
+    den:'A fishing village on a small bay between Al Bustan and Al Khairan, and a starting point for boat trips to the nearby coves.' },
+  { k:'khairan', w:'muscat', type:'beach', n:'بندر الخيران', en:'Bandar Al Khairan', m:'Bandar Al Khairan',
+    d:'خلجان وبحيرات بين الجبال بمياه صافية وشواطئ رملية منعزلة، وأحلى طريقة توصلها بالقارب.',
+    den:'Lagoons and coves among the mountains with clear water and secluded sandy beaches — best reached by boat.' },
+  { k:'yiti', w:'muscat', type:'beach', n:'شاطئ يتي', en:'Yiti Beach', m:'Yiti Beach Muscat',
+    d:'شاطئ هادئ وأقل زحمة، تحيط فيه منحدرات صخرية وجبال.',
+    den:'A quieter, less crowded beach framed by rugged cliffs and mountains.' },
+  { k:'sifah', w:'muscat', type:'beach', n:'شاطئ السيفة', en:'Al Sifah Beach', m:'Al Sifah Beach',
+    d:'رمل أبيض قرب جبل السيفة، حوالي 40 دقيقة جنوب مسقط، هادئ وبعيد عن الزحمة، ومن أماكن تعشيش السلاحف. حافظ على هدوء الشاطئ وما تزعجها.',
+    den:'White sand near Jebel Sifah, about 40 minutes south of Muscat — calm and uncrowded, and a turtle-nesting spot. Keep quiet and keep your distance.' },
+  { k:'qurumpark', w:'muttrah', type:'park', n:'حديقة القرم الطبيعية', en:'Qurum Natural Park', m:'Qurum Natural Park',
+    d:'«رئة مسقط»، افتُتحت عام 1993م وهي أكبر حديقة في مسقط: بحيرة ونافورة وتلّ الشلال وحديقة ورود وممرات للمشي. أحلى وقت لها العصر والمساء.',
+    den:'“The lungs of Muscat”, opened in 1993 and the largest park in the city: a lake and fountain, a waterfall hill, a rose garden and walking paths. Best in the late afternoon and evening.' },
+  { k:'riyam', w:'muttrah', type:'park', n:'حديقة ريام', en:'Riyam Park', m:'Riyam Park Muscat',
+    d:'بعد قلعة مطرح على الكورنيش، وفوقها المبخرة الكبيرة على التل بإطلالة رائعة على الميناء، وفيها ألعاب للأطفال.',
+    den:'Past Muttrah Fort on the corniche, crowned by the giant incense burner on the hill with fine harbour views, and rides for children.' },
+  { k:'wadikabir', w:'muttrah', type:'park', n:'حديقة الوادي الكبير', en:'Wadi Al Kabir Park', m:'Wadi Kabir Park Muscat',
+    d:'حديقة عامة في الوادي الكبير بمساحات خضراء للعائلات.',
+    den:'A public park in Wadi Al Kabir with green space for families.' },
+  { k:'sahwa', w:'seeb', type:'park', n:'حديقة برج الصحوة', en:'Burj Al Sahwa Park', m:'Burj Al Sahwa Park',
+    d:'من الحدائق العامة المعروفة في مسقط، عند دوار برج الصحوة.',
+    den:'One of Muscat’s well-known public parks, by the Burj Al Sahwa roundabout.' },
+  { k:'ameratpark', w:'amerat', type:'park', n:'حديقة العامرات العامة', en:'Al Amerat Public Park', m:'Amerat Park',
+    d:'من الحدائق العامة الكبيرة في المحافظة، بمساحات خضراء واسعة للعائلات والأطفال.',
+    den:'One of the governorate’s large public parks, with wide green spaces for families and children.' }
+];
+const STYPE = { fort:['قلاع وحصون','Forts & castles'], palace:['قصر','Palace'], museum:['متحف','Museum'], landmark:['معلم','Landmark'], souq:['سوق تقليدي','Traditional souq'], fish:['سوق السمك','Fish market'], weekly:['سوق أسبوعي','Weekly market'], beach:['شاطئ','Beach'], park:['حديقة','Park'] };
+
+return { W, SOS, HOSP, POL, GOV, SITES, SOUQS, NATURE, STYPE, TZ, times, PN, moonInfo, WC, DIR, SEA };
 })();
 if (typeof module !== 'undefined') module.exports = AM;

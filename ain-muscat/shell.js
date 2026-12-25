@@ -8,7 +8,8 @@ var AMUI = (function(){
   var PAGES = [
     { k:'today', href:'./', ar:'☀️ اليوم', en:'☀️ Today' },
     { k:'heritage', href:'heritage.html', ar:'🏰 المعالم', en:'🏰 Landmarks' },
-    { k:'markets', href:'markets.html', ar:'🛍️ الأسواق', en:'🛍️ Souqs' }
+    { k:'markets', href:'markets.html', ar:'🛍️ الأسواق', en:'🛍️ Souqs' },
+    { k:'nature', href:'nature.html', ar:'🏖️ الشواطئ', en:'🏖️ Beaches' }
   ];
   function header(){
     var page = document.body.getAttribute('data-page');
@@ -20,7 +21,8 @@ var AMUI = (function(){
         '<button class="lang" id="langBtn" type="button" aria-label="Change language">English</button></div>' +
       '</div>' + SKY + '</header>' +
       '<nav class="ptabs" aria-label="Pages">' + PAGES.map(function(p){
-        return '<a href="' + p.href + '"' + (p.k === page ? ' aria-current="page"' : '') + ' data-en="' + p.en + '">' + p.ar + '</a>';
+        var sp = function(x){ var i = x.indexOf(' '); return '<span aria-hidden="true" style="font-size:18px">' + x.slice(0, i) + '</span><span>' + x.slice(i + 1) + '</span>'; };
+        return '<a href="' + p.href + '"' + (p.k === page ? ' aria-current="page"' : '') + ' data-en="' + sp(p.en).replace(/"/g, '&quot;') + '">' + sp(p.ar) + '</a>';
       }).join('') + '</nav>';
     document.getElementById('langBtn').onclick = function(){ set(lang === 'en' ? 'ar' : 'en'); };
   }

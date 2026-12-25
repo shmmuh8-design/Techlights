@@ -108,3 +108,6 @@ html[dir=ltr] .td.hi span::before,html[dir=ltr] .td.lo span::before{content:none
 @media(max-width:420px){.brand h1{font-size:22px}.brand .eye{width:38px;height:38px}.clock{font-size:18px}.hdr-end{gap:8px}.lang{padding:5px 10px;font-size:13px}}
 .big{box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
 .ptabs a{white-space:nowrap;font-size:14px;padding:10px 4px}
+.ptabs{gap:5px;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.ptabs a{flex:1 0 auto;padding:10px 12px}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.ptabs a{white-space:normal;font-size:13px;line-height:1.3;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px}
