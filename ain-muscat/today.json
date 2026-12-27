@@ -1,12 +1,12 @@
 {
  "site": "عين مسقط — مدينتك بنظرة",
  "url": "https://techlights.app/ain-muscat/",
- "updated": "2026-12-27 04:37 (توقيت مسقط)",
+ "updated": "2026-12-27 14:05 (توقيت مسقط)",
  "date": "الأحد، 27 ديسمبر 2026",
  "note": "منصة مستقلة غير تابعة لأي جهة حكومية. مواقيت الصلاة محسوبة فلكيًا (الفجر والعشاء 18°، العصر شافعي) وقد تختلف دقائق عن تقويم وزارة الأوقاف. الطقس والبحر من Open-Meteo.",
  "moon": {
   "phase": "أحدب متناقص",
-  "illumination": 91,
+  "illumination": 89,
   "ageDays": 17
  },
  "wilayat": [
@@ -46,17 +46,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "الفجر",
-    "time": "05:25"
+    "name": "العصر",
+    "time": "15:07"
    },
    "sunrise": "06:46",
    "sunset": "17:27",
    "weather": {
-    "now": 15,
-    "feels": 13,
+    "now": 22,
+    "feels": 18,
     "condition": "صافٍ",
-    "humidity": 52,
-    "wind": "شرقية 1 كم/س",
+    "humidity": 31,
+    "wind": "شمالية شرقية 17 كم/س",
     "max": 22,
     "min": 13,
     "rain": 0,
@@ -68,11 +68,11 @@
     }
    },
    "sea": {
-    "wave": 1.1,
+    "wave": 0.8,
     "state": "خفيف إلى متوسط الموج",
     "waveMax": 1.1,
     "direction": "من شمالية شرقية",
-    "period": 5.1,
+    "period": 4.7,
     "waterTemp": 25,
     "tides": [
      {
@@ -129,17 +129,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "الفجر",
-    "time": "05:25"
+    "name": "العصر",
+    "time": "15:07"
    },
    "sunrise": "06:46",
    "sunset": "17:27",
    "weather": {
-    "now": 15,
-    "feels": 13,
+    "now": 22,
+    "feels": 18,
     "condition": "صافٍ",
-    "humidity": 52,
-    "wind": "شرقية 1 كم/س",
+    "humidity": 31,
+    "wind": "شمالية شرقية 17 كم/س",
     "max": 22,
     "min": 13,
     "rain": 0,
@@ -151,11 +151,11 @@
     }
    },
    "sea": {
-    "wave": 1,
+    "wave": 0.8,
     "state": "خفيف إلى متوسط الموج",
     "waveMax": 1,
     "direction": "من شمالية شرقية",
-    "period": 5.1,
+    "period": 4.65,
     "waterTemp": 25,
     "tides": [
      {
@@ -212,19 +212,19 @@
     }
    ],
    "nextPrayer": {
-    "name": "الفجر",
-    "time": "05:26"
+    "name": "العصر",
+    "time": "15:08"
    },
    "sunrise": "06:47",
    "sunset": "17:28",
    "weather": {
-    "now": 15,
-    "feels": 14,
+    "now": 22,
+    "feels": 18,
     "condition": "صافٍ",
-    "humidity": 46,
-    "wind": "جنوبية شرقية 2 كم/س",
+    "humidity": 29,
+    "wind": "شمالية شرقية 18 كم/س",
     "max": 22,
-    "min": 15,
+    "min": 14,
     "rain": 0,
     "tomorrow": {
      "condition": "غائم",
@@ -234,11 +234,11 @@
     }
    },
    "sea": {
-    "wave": 0.9,
+    "wave": 0.7,
     "state": "خفيف إلى متوسط الموج",
     "waveMax": 1,
     "direction": "من شمالية شرقية",
-    "period": 5.05,
+    "period": 4.5,
     "waterTemp": 25,
     "tides": [
      {
@@ -295,17 +295,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "الفجر",
-    "time": "05:27"
+    "name": "العصر",
+    "time": "15:08"
    },
    "sunrise": "06:48",
    "sunset": "17:28",
    "weather": {
-    "now": 14,
-    "feels": 12,
-    "condition": "صافٍ",
-    "humidity": 48,
-    "wind": "جنوبية 2 كم/س",
+    "now": 22,
+    "feels": 18,
+    "condition": "غائم جزئيًا",
+    "humidity": 31,
+    "wind": "شمالية شرقية 18 كم/س",
     "max": 22,
     "min": 13,
     "rain": 0,
@@ -317,11 +317,11 @@
     }
    },
    "sea": {
-    "wave": 0.7,
+    "wave": 0.6,
     "state": "خفيف إلى متوسط الموج",
     "waveMax": 0.7,
     "direction": "من شمالية شرقية",
-    "period": 4.75,
+    "period": 4.15,
     "waterTemp": 24,
     "tides": [
      {
@@ -378,33 +378,33 @@
     }
    ],
    "nextPrayer": {
-    "name": "الفجر",
-    "time": "05:26"
+    "name": "العصر",
+    "time": "15:07"
    },
    "sunrise": "06:46",
    "sunset": "17:28",
    "weather": {
-    "now": 14,
-    "feels": 12,
+    "now": 21,
+    "feels": 17,
     "condition": "صافٍ",
-    "humidity": 47,
-    "wind": "شرقية 2 كم/س",
+    "humidity": 30,
+    "wind": "شمالية شرقية 18 كم/س",
     "max": 22,
-    "min": 13,
+    "min": 12,
     "rain": 0,
     "tomorrow": {
      "condition": "غائم",
      "max": 23,
-     "min": 13,
+     "min": 12,
      "rain": 0
     }
    },
    "sea": {
-    "wave": 1.1,
+    "wave": 0.8,
     "state": "خفيف إلى متوسط الموج",
     "waveMax": 1.1,
     "direction": "من شمالية شرقية",
-    "period": 5.1,
+    "period": 4.7,
     "waterTemp": 25,
     "tides": [
      {
@@ -461,17 +461,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "الفجر",
-    "time": "05:23"
+    "name": "العصر",
+    "time": "15:06"
    },
    "sunrise": "06:44",
    "sunset": "17:26",
    "weather": {
-    "now": 14,
-    "feels": 11,
+    "now": 22,
+    "feels": 19,
     "condition": "صافٍ",
-    "humidity": 42,
-    "wind": "غربية 11 كم/س",
+    "humidity": 27,
+    "wind": "شمالية شرقية 13 كم/س",
     "max": 23,
     "min": 14,
     "rain": 0,
@@ -487,7 +487,7 @@
     "state": "خفيف إلى متوسط الموج",
     "waveMax": 0.9,
     "direction": "من شمالية شرقية",
-    "period": 5,
+    "period": 4.85,
     "waterTemp": 25,
     "tides": [
      {
