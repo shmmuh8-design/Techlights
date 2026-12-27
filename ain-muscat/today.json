@@ -1,101 +1,18 @@
 {
  "site": "عين مسقط — مدينتك بنظرة",
  "url": "https://techlights.app/ain-muscat/",
- "updated": "2026-12-26 23:23 (توقيت مسقط)",
- "date": "السبت، 26 ديسمبر 2026",
+ "updated": "2026-12-27 04:37 (توقيت مسقط)",
+ "date": "الأحد، 27 ديسمبر 2026",
  "note": "منصة مستقلة غير تابعة لأي جهة حكومية. مواقيت الصلاة محسوبة فلكيًا (الفجر والعشاء 18°، العصر شافعي) وقد تختلف دقائق عن تقويم وزارة الأوقاف. الطقس والبحر من Open-Meteo.",
  "moon": {
   "phase": "أحدب متناقص",
-  "illumination": 93,
+  "illumination": 91,
   "ageDays": 17
  },
  "wilayat": [
   {
    "key": "muscat",
    "name": "مسقط",
-   "prayers": [
-    {
-     "key": "fajr",
-     "name": "الفجر",
-     "time": "05:25"
-    },
-    {
-     "key": "sunrise",
-     "name": "الشروق",
-     "time": "06:45"
-    },
-    {
-     "key": "dhuhr",
-     "name": "الظهر",
-     "time": "12:07"
-    },
-    {
-     "key": "asr",
-     "name": "العصر",
-     "time": "15:06"
-    },
-    {
-     "key": "maghrib",
-     "name": "المغرب",
-     "time": "17:27"
-    },
-    {
-     "key": "isha",
-     "name": "العشاء",
-     "time": "18:47"
-    }
-   ],
-   "nextPrayer": {
-    "name": "الفجر",
-    "time": "05:25"
-   },
-   "sunrise": "06:45",
-   "sunset": "17:26",
-   "weather": {
-    "now": 17,
-    "feels": 15,
-    "condition": "صافٍ",
-    "humidity": 38,
-    "wind": "شمالية 4 كم/س",
-    "max": 22,
-    "min": 17,
-    "rain": 0,
-    "tomorrow": {
-     "condition": "صافٍ",
-     "max": 22,
-     "min": 14,
-     "rain": 0
-    }
-   },
-   "sea": {
-    "wave": 1.1,
-    "state": "خفيف إلى متوسط الموج",
-    "waveMax": 1.4,
-    "direction": "من شمالية شرقية",
-    "period": 5.6,
-    "waterTemp": 25,
-    "tides": [
-     {
-      "type": "جزر",
-      "time": "05:00",
-      "level": -0.16
-     },
-     {
-      "type": "مد",
-      "time": "10:00",
-      "level": 0.94
-     },
-     {
-      "type": "جزر",
-      "time": "17:00",
-      "level": -1.57
-     }
-    ]
-   }
-  },
-  {
-   "key": "muttrah",
-   "name": "مطرح",
    "prayers": [
     {
      "key": "fajr",
@@ -115,7 +32,7 @@
     {
      "key": "asr",
      "name": "العصر",
-     "time": "15:06"
+     "time": "15:07"
     },
     {
      "key": "maghrib",
@@ -125,7 +42,7 @@
     {
      "key": "isha",
      "name": "العشاء",
-     "time": "18:47"
+     "time": "18:48"
     }
    ],
    "nextPrayer": {
@@ -135,55 +52,55 @@
    "sunrise": "06:46",
    "sunset": "17:27",
    "weather": {
-    "now": 17,
-    "feels": 15,
+    "now": 15,
+    "feels": 13,
     "condition": "صافٍ",
-    "humidity": 38,
-    "wind": "شمالية 4 كم/س",
+    "humidity": 52,
+    "wind": "شرقية 1 كم/س",
     "max": 22,
-    "min": 17,
+    "min": 13,
     "rain": 0,
     "tomorrow": {
-     "condition": "صافٍ",
-     "max": 22,
-     "min": 14,
+     "condition": "غائم",
+     "max": 23,
+     "min": 13,
      "rain": 0
     }
    },
    "sea": {
-    "wave": 1,
+    "wave": 1.1,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 1.4,
+    "waveMax": 1.1,
     "direction": "من شمالية شرقية",
-    "period": 5.5,
+    "period": 5.1,
     "waterTemp": 25,
     "tides": [
      {
       "type": "جزر",
       "time": "05:00",
-      "level": -0.17
+      "level": -0.3
      },
      {
       "type": "مد",
-      "time": "10:00",
-      "level": 0.95
+      "time": "11:00",
+      "level": 0.82
      },
      {
       "type": "جزر",
       "time": "17:00",
-      "level": -1.57
+      "level": -1.34
      }
     ]
    }
   },
   {
-   "key": "bawshar",
-   "name": "بوشر",
+   "key": "muttrah",
+   "name": "مطرح",
    "prayers": [
     {
      "key": "fajr",
      "name": "الفجر",
-     "time": "05:26"
+     "time": "05:25"
     },
     {
      "key": "sunrise",
@@ -213,22 +130,105 @@
    ],
    "nextPrayer": {
     "name": "الفجر",
-    "time": "05:26"
+    "time": "05:25"
    },
    "sunrise": "06:46",
    "sunset": "17:27",
    "weather": {
-    "now": 17,
-    "feels": 15,
+    "now": 15,
+    "feels": 13,
     "condition": "صافٍ",
-    "humidity": 42,
-    "wind": "غربية 2 كم/س",
+    "humidity": 52,
+    "wind": "شرقية 1 كم/س",
     "max": 22,
-    "min": 16,
+    "min": 13,
     "rain": 0,
     "tomorrow": {
-     "condition": "غائم جزئيًا",
-     "max": 22,
+     "condition": "غائم",
+     "max": 23,
+     "min": 13,
+     "rain": 0
+    }
+   },
+   "sea": {
+    "wave": 1,
+    "state": "خفيف إلى متوسط الموج",
+    "waveMax": 1,
+    "direction": "من شمالية شرقية",
+    "period": 5.1,
+    "waterTemp": 25,
+    "tides": [
+     {
+      "type": "جزر",
+      "time": "05:00",
+      "level": -0.3
+     },
+     {
+      "type": "مد",
+      "time": "11:00",
+      "level": 0.83
+     },
+     {
+      "type": "جزر",
+      "time": "17:00",
+      "level": -1.34
+     }
+    ]
+   }
+  },
+  {
+   "key": "bawshar",
+   "name": "بوشر",
+   "prayers": [
+    {
+     "key": "fajr",
+     "name": "الفجر",
+     "time": "05:26"
+    },
+    {
+     "key": "sunrise",
+     "name": "الشروق",
+     "time": "06:47"
+    },
+    {
+     "key": "dhuhr",
+     "name": "الظهر",
+     "time": "12:08"
+    },
+    {
+     "key": "asr",
+     "name": "العصر",
+     "time": "15:08"
+    },
+    {
+     "key": "maghrib",
+     "name": "المغرب",
+     "time": "17:29"
+    },
+    {
+     "key": "isha",
+     "name": "العشاء",
+     "time": "18:48"
+    }
+   ],
+   "nextPrayer": {
+    "name": "الفجر",
+    "time": "05:26"
+   },
+   "sunrise": "06:47",
+   "sunset": "17:28",
+   "weather": {
+    "now": 15,
+    "feels": 14,
+    "condition": "صافٍ",
+    "humidity": 46,
+    "wind": "جنوبية شرقية 2 كم/س",
+    "max": 22,
+    "min": 15,
+    "rain": 0,
+    "tomorrow": {
+     "condition": "غائم",
+     "max": 23,
      "min": 14,
      "rain": 0
     }
@@ -236,25 +236,25 @@
    "sea": {
     "wave": 0.9,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 1.3,
+    "waveMax": 1,
     "direction": "من شمالية شرقية",
-    "period": 5.35,
+    "period": 5.05,
     "waterTemp": 25,
     "tides": [
      {
       "type": "جزر",
       "time": "05:00",
-      "level": -0.17
+      "level": -0.31
      },
      {
       "type": "مد",
-      "time": "10:00",
-      "level": 0.96
+      "time": "11:00",
+      "level": 0.84
      },
      {
       "type": "جزر",
       "time": "17:00",
-      "level": -1.58
+      "level": -1.34
      }
     ]
    }
@@ -266,12 +266,12 @@
     {
      "key": "fajr",
      "name": "الفجر",
-     "time": "05:26"
+     "time": "05:27"
     },
     {
      "key": "sunrise",
      "name": "الشروق",
-     "time": "06:47"
+     "time": "06:48"
     },
     {
      "key": "dhuhr",
@@ -296,48 +296,48 @@
    ],
    "nextPrayer": {
     "name": "الفجر",
-    "time": "05:26"
+    "time": "05:27"
    },
-   "sunrise": "06:47",
+   "sunrise": "06:48",
    "sunset": "17:28",
    "weather": {
     "now": 14,
     "feels": 12,
     "condition": "صافٍ",
-    "humidity": 46,
-    "wind": "جنوبية غربية 6 كم/س",
+    "humidity": 48,
+    "wind": "جنوبية 2 كم/س",
     "max": 22,
-    "min": 14,
+    "min": 13,
     "rain": 0,
     "tomorrow": {
-     "condition": "غائم جزئيًا",
+     "condition": "غائم",
      "max": 22,
-     "min": 13,
+     "min": 12,
      "rain": 0
     }
    },
    "sea": {
-    "wave": 0.6,
+    "wave": 0.7,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 1,
+    "waveMax": 0.7,
     "direction": "من شمالية شرقية",
-    "period": 4.95,
+    "period": 4.75,
     "waterTemp": 24,
     "tides": [
      {
       "type": "جزر",
       "time": "05:00",
-      "level": -0.18
+      "level": -0.32
      },
      {
       "type": "مد",
-      "time": "10:00",
-      "level": 0.98
+      "time": "11:00",
+      "level": 0.86
      },
      {
       "type": "جزر",
       "time": "17:00",
-      "level": -1.59
+      "level": -1.35
      }
     ]
    }
@@ -349,7 +349,7 @@
     {
      "key": "fajr",
      "name": "الفجر",
-     "time": "05:25"
+     "time": "05:26"
     },
     {
      "key": "sunrise",
@@ -359,7 +359,7 @@
     {
      "key": "dhuhr",
      "name": "الظهر",
-     "time": "12:07"
+     "time": "12:08"
     },
     {
      "key": "asr",
@@ -369,7 +369,7 @@
     {
      "key": "maghrib",
      "name": "المغرب",
-     "time": "17:28"
+     "time": "17:29"
     },
     {
      "key": "isha",
@@ -379,48 +379,48 @@
    ],
    "nextPrayer": {
     "name": "الفجر",
-    "time": "05:25"
+    "time": "05:26"
    },
    "sunrise": "06:46",
-   "sunset": "17:27",
+   "sunset": "17:28",
    "weather": {
-    "now": 16,
-    "feels": 14,
+    "now": 14,
+    "feels": 12,
     "condition": "صافٍ",
-    "humidity": 40,
-    "wind": "شمالية 4 كم/س",
-    "max": 21,
-    "min": 16,
+    "humidity": 47,
+    "wind": "شرقية 2 كم/س",
+    "max": 22,
+    "min": 13,
     "rain": 0,
     "tomorrow": {
-     "condition": "غائم جزئيًا",
-     "max": 21,
-     "min": 14,
+     "condition": "غائم",
+     "max": 23,
+     "min": 13,
      "rain": 0
     }
    },
    "sea": {
     "wave": 1.1,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 1.4,
+    "waveMax": 1.1,
     "direction": "من شمالية شرقية",
-    "period": 5.6,
+    "period": 5.1,
     "waterTemp": 25,
     "tides": [
      {
       "type": "جزر",
       "time": "05:00",
-      "level": -0.16
+      "level": -0.3
      },
      {
       "type": "مد",
-      "time": "10:00",
-      "level": 0.94
+      "time": "11:00",
+      "level": 0.82
      },
      {
       "type": "جزر",
       "time": "17:00",
-      "level": -1.57
+      "level": -1.34
      }
     ]
    }
@@ -437,7 +437,7 @@
     {
      "key": "sunrise",
      "name": "الشروق",
-     "time": "06:43"
+     "time": "06:44"
     },
     {
      "key": "dhuhr",
@@ -457,53 +457,53 @@
     {
      "key": "isha",
      "name": "العشاء",
-     "time": "18:46"
+     "time": "18:47"
     }
    ],
    "nextPrayer": {
     "name": "الفجر",
     "time": "05:23"
    },
-   "sunrise": "06:43",
+   "sunrise": "06:44",
    "sunset": "17:26",
    "weather": {
-    "now": 16,
-    "feels": 12,
+    "now": 14,
+    "feels": 11,
     "condition": "صافٍ",
-    "humidity": 37,
-    "wind": "جنوبية غربية 14 كم/س",
+    "humidity": 42,
+    "wind": "غربية 11 كم/س",
     "max": 23,
-    "min": 16,
+    "min": 14,
     "rain": 0,
     "tomorrow": {
-     "condition": "صافٍ",
+     "condition": "غائم",
      "max": 23,
      "min": 14,
      "rain": 0
     }
    },
    "sea": {
-    "wave": 0.9,
+    "wave": 0.8,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 1,
+    "waveMax": 0.9,
     "direction": "من شمالية شرقية",
-    "period": 5.55,
+    "period": 5,
     "waterTemp": 25,
     "tides": [
      {
       "type": "جزر",
       "time": "05:00",
-      "level": -0.14
+      "level": -0.28
      },
      {
       "type": "مد",
-      "time": "10:00",
-      "level": 0.94
+      "time": "11:00",
+      "level": 0.8
      },
      {
       "type": "جزر",
       "time": "17:00",
-      "level": -1.54
+      "level": -1.33
      }
     ]
    }
