@@ -1,13 +1,13 @@
 {
  "site": "عين مسقط — مدينتك بنظرة",
  "url": "https://techlights.app/ain-muscat/",
- "updated": "2026-12-30 14:35 (توقيت مسقط)",
+ "updated": "2026-12-30 23:25 (توقيت مسقط)",
  "date": "الأربعاء، 30 ديسمبر 2026",
  "note": "منصة مستقلة غير تابعة لأي جهة حكومية. مواقيت الصلاة محسوبة فلكيًا (الفجر والعشاء 18°، العصر شافعي) وقد تختلف دقائق عن تقويم وزارة الأوقاف. الطقس والبحر من Open-Meteo.",
  "moon": {
   "phase": "تربيع أخير",
-  "illumination": 62,
-  "ageDays": 20
+  "illumination": 58,
+  "ageDays": 21
  },
  "wilayat": [
   {
@@ -46,17 +46,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "العصر",
-    "time": "15:09"
+    "name": "الفجر",
+    "time": "05:26"
    },
    "sunrise": "06:47",
    "sunset": "17:29",
    "weather": {
-    "now": 25,
-    "feels": 23,
-    "condition": "غائم",
-    "humidity": 52,
-    "wind": "شرقية 20 كم/س",
+    "now": 21,
+    "feels": 22,
+    "condition": "غائم جزئيًا",
+    "humidity": 75,
+    "wind": "جنوبية 5 كم/س",
     "max": 25,
     "min": 16,
     "rain": 0,
@@ -68,11 +68,11 @@
     }
    },
    "sea": {
-    "wave": 0.5,
+    "wave": 0.9,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 0.8,
+    "waveMax": 0.9,
     "direction": "من شرقية",
-    "period": 5.15,
+    "period": 5.35,
     "waterTemp": 24,
     "tides": [
      {
@@ -83,12 +83,12 @@
      {
       "type": "جزر",
       "time": "09:00",
-      "level": -0.67
+      "level": -0.66
      },
      {
       "type": "مد",
       "time": "15:00",
-      "level": 0.4
+      "level": 0.41
      },
      {
       "type": "جزر",
@@ -134,33 +134,33 @@
     }
    ],
    "nextPrayer": {
-    "name": "العصر",
-    "time": "15:09"
+    "name": "الفجر",
+    "time": "05:27"
    },
    "sunrise": "06:47",
    "sunset": "17:29",
    "weather": {
-    "now": 25,
-    "feels": 23,
-    "condition": "غائم",
-    "humidity": 52,
-    "wind": "شرقية 20 كم/س",
+    "now": 21,
+    "feels": 22,
+    "condition": "غائم جزئيًا",
+    "humidity": 75,
+    "wind": "جنوبية 5 كم/س",
     "max": 25,
     "min": 16,
     "rain": 0,
     "tomorrow": {
      "condition": "غائم",
-     "max": 25,
+     "max": 26,
      "min": 17,
      "rain": 2
     }
    },
    "sea": {
-    "wave": 0.5,
+    "wave": 0.9,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 0.8,
+    "waveMax": 0.9,
     "direction": "من شرقية",
-    "period": 5.15,
+    "period": 5.35,
     "waterTemp": 24,
     "tides": [
      {
@@ -171,12 +171,12 @@
      {
       "type": "جزر",
       "time": "09:00",
-      "level": -0.67
+      "level": -0.66
      },
      {
       "type": "مد",
       "time": "15:00",
-      "level": 0.4
+      "level": 0.41
      },
      {
       "type": "جزر",
@@ -222,33 +222,33 @@
     }
    ],
    "nextPrayer": {
-    "name": "العصر",
-    "time": "15:09"
+    "name": "الفجر",
+    "time": "05:27"
    },
    "sunrise": "06:48",
    "sunset": "17:30",
    "weather": {
-    "now": 25,
-    "feels": 24,
+    "now": 20,
+    "feels": 22,
     "condition": "غائم",
-    "humidity": 41,
-    "wind": "شرقية 14 كم/س",
+    "humidity": 73,
+    "wind": "جنوبية غربية 2 كم/س",
     "max": 25,
     "min": 17,
     "rain": 0,
     "tomorrow": {
      "condition": "غائم",
-     "max": 26,
+     "max": 27,
      "min": 18,
      "rain": 2
     }
    },
    "sea": {
-    "wave": 0.5,
+    "wave": 0.9,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 0.8,
+    "waveMax": 0.9,
     "direction": "من شرقية",
-    "period": 4.8,
+    "period": 5.15,
     "waterTemp": 24,
     "tides": [
      {
@@ -259,12 +259,12 @@
      {
       "type": "جزر",
       "time": "09:00",
-      "level": -0.67
+      "level": -0.66
      },
      {
       "type": "مد",
       "time": "15:00",
-      "level": 0.42
+      "level": 0.41
      },
      {
       "type": "جزر",
@@ -310,17 +310,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "العصر",
-    "time": "15:10"
+    "name": "الفجر",
+    "time": "05:28"
    },
    "sunrise": "06:49",
    "sunset": "17:30",
    "weather": {
-    "now": 23,
-    "feels": 22,
+    "now": 20,
+    "feels": 19,
     "condition": "غائم",
-    "humidity": 51,
-    "wind": "شمالية شرقية 13 كم/س",
+    "humidity": 64,
+    "wind": "غربية 10 كم/س",
     "max": 25,
     "min": 16,
     "rain": 0,
@@ -332,11 +332,11 @@
     }
    },
    "sea": {
-    "wave": 0.4,
-    "state": "هادئ",
+    "wave": 0.6,
+    "state": "خفيف إلى متوسط الموج",
     "waveMax": 0.6,
     "direction": "من شرقية",
-    "period": 3.8,
+    "period": 4.4,
     "waterTemp": 24,
     "tides": [
      {
@@ -398,17 +398,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "العصر",
-    "time": "15:09"
+    "name": "الفجر",
+    "time": "05:27"
    },
    "sunrise": "06:47",
    "sunset": "17:29",
    "weather": {
-    "now": 25,
-    "feels": 23,
+    "now": 20,
+    "feels": 21,
     "condition": "غائم",
-    "humidity": 43,
-    "wind": "شرقية 18 كم/س",
+    "humidity": 73,
+    "wind": "جنوبية 3 كم/س",
     "max": 25,
     "min": 16,
     "rain": 0,
@@ -420,11 +420,11 @@
     }
    },
    "sea": {
-    "wave": 0.5,
+    "wave": 0.9,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 0.8,
+    "waveMax": 0.9,
     "direction": "من شرقية",
-    "period": 5.15,
+    "period": 5.35,
     "waterTemp": 24,
     "tides": [
      {
@@ -435,12 +435,12 @@
      {
       "type": "جزر",
       "time": "09:00",
-      "level": -0.67
+      "level": -0.66
      },
      {
       "type": "مد",
       "time": "15:00",
-      "level": 0.4
+      "level": 0.41
      },
      {
       "type": "جزر",
@@ -486,17 +486,17 @@
     }
    ],
    "nextPrayer": {
-    "name": "العصر",
-    "time": "15:08"
+    "name": "الفجر",
+    "time": "05:25"
    },
    "sunrise": "06:45",
    "sunset": "17:28",
    "weather": {
-    "now": 24,
-    "feels": 23,
+    "now": 20,
+    "feels": 20,
     "condition": "غائم",
-    "humidity": 53,
-    "wind": "جنوبية شرقية 21 كم/س",
+    "humidity": 71,
+    "wind": "غربية 12 كم/س",
     "max": 25,
     "min": 17,
     "rain": 0,
@@ -504,15 +504,15 @@
      "condition": "غائم",
      "max": 25,
      "min": 19,
-     "rain": 0
+     "rain": 2
     }
    },
    "sea": {
-    "wave": 0.6,
+    "wave": 0.8,
     "state": "خفيف إلى متوسط الموج",
-    "waveMax": 0.7,
+    "waveMax": 0.8,
     "direction": "من شرقية",
-    "period": 5.35,
+    "period": 6,
     "waterTemp": 25,
     "tides": [
      {
@@ -528,7 +528,7 @@
      {
       "type": "مد",
       "time": "15:00",
-      "level": 0.4
+      "level": 0.41
      },
      {
       "type": "جزر",
